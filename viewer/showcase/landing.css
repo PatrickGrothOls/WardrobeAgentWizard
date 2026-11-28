@@ -34,7 +34,7 @@ nav a:hover { color:var(--accent); }
 .provider-actions { display:flex; flex-wrap:wrap; gap:var(--sm); }
 .provider-actions .button { gap:var(--xs); padding-inline:var(--md); }
 .provider-logo { width:var(--md); height:var(--md); object-fit:contain; flex-shrink:0; filter:invert(1); }
-[data-prompt-launch="claude"] { color:var(--ink); background:var(--claude); }
+[data-prompt-launch="claude"] { color:var(--surface); background:var(--claude); }
 [data-prompt-launch="claude"]:hover { background:var(--claude-hover); }
 [data-prompt-launch="claude"] .provider-logo { filter:none; }
 .copy-prompt { border:0; padding:0; background:none; cursor:pointer; }
