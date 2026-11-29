@@ -2,18 +2,22 @@
 
 Copy this prompt into a new ChatGPT Work or Claude chat:
 
-[Open the prompt in ChatGPT](https://tinyurl.com/wardrobeagentwizard)
+[Open the prompt in ChatGPT](https://tinyurl.com/wardrobeagentwizard-start)
 
 ```text
 Use the setup prompt below to start my WardrobeAgentWizard furniture project.
 
-If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "Open a new chat in Work and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
+If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "You need a paid ChatGPT plan with Work access. Open a new chat, select Work, and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
 
 In Work or another AI environment with file downloads and command execution, carry out the setup prompt.
 
 Setup prompt:
 Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.
 ```
+
+**The skill is free for personal use. A paid AI subscription is required:**
+ChatGPT with Work access, or Claude with Cowork / Code access. Free chat plans
+cannot run this setup.
 
 In ChatGPT, choose **Work** before sending. If you start in ordinary Chat, the
 assistant gives you the setup text to copy into a new Work chat.
@@ -36,7 +40,7 @@ and customer designs are not included.
 ## Instructions for the assistant
 
 Before downloading anything, check the current environment. In ordinary ChatGPT
-Chat, respond only with "Open a new chat in Work and paste this:" followed by
+Chat, respond only with "You need a paid ChatGPT plan with Work access. Open a new chat, select Work, and paste this:" followed by
 this copyable text block, then stop. Do not claim that you changed modes.
 
 ```text

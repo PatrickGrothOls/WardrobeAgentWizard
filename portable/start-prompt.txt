@@ -1,6 +1,6 @@
 Use the setup prompt below to start my WardrobeAgentWizard furniture project.
 
-If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "Open a new chat in Work and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
+If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "You need a paid ChatGPT plan with Work access. Open a new chat, select Work, and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
 
 In Work or another AI environment with file downloads and command execution, carry out the setup prompt.
 
