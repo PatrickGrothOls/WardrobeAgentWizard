@@ -31,8 +31,8 @@ nav a:hover { color:var(--accent); }
 .start-title>p:last-child { margin-top:var(--md); max-width:28ch; color:var(--muted); }
 .start-panel>p { max-width:42ch; }
 .agent-actions { margin-block:var(--lg) var(--md); }
-.provider-actions { display:flex; flex-wrap:wrap; gap:var(--sm); }
-.provider-actions .button { gap:var(--xs); padding-inline:var(--md); }
+.provider-actions { display:flex; flex-wrap:wrap; gap:var(--xs); }
+.provider-actions .button { gap:var(--xs); padding-inline:var(--xs); }
 .provider-logo { width:var(--md); height:var(--md); object-fit:contain; flex-shrink:0; filter:invert(1); }
 [data-prompt-launch="claude"] { color:var(--surface); background:var(--claude); }
 [data-prompt-launch="claude"]:hover { background:var(--claude-hover); }
@@ -59,7 +59,6 @@ footer p { font-size:.875rem; color:var(--muted); }
   .shell { width:calc(100% - 2 * var(--md)); }
   .brand { font-size:1rem; }
   .hero .actions { margin-top:var(--md); }
-  .hero .button { padding-inline:var(--md); }
   .room-section { padding-block:var(--xl); }
   .room-grid { grid-template-columns:1fr; gap:var(--lg); }
   .room-before { width:min(100%,calc(100vw / 1.618)); justify-self:center; }
@@ -72,12 +71,12 @@ footer p { font-size:.875rem; color:var(--muted); }
   footer p { flex-basis:100%; }
   footer nav { margin-left:0; }
 }
-/* The 760 px floor gives the 34% copy column room for the existing button pair. */
+/* Keep the copy readable; compact actions fit within the photographed wall. */
 @media (min-width:64rem), (min-width:47.5rem) and (orientation:landscape) {
   .hero,.site-header { width:min(100%,max(47.5rem,var(--hero-width))); }
   .site-header { position:absolute; top:0; left:50%; transform:translateX(-50%); aspect-ratio:1168 / 940; pointer-events:none; }
   .site-header .topbar { position:absolute; top:3.6170213%; right:2.9109589%; width:auto; margin:0; min-height:0; pointer-events:auto; }
   .topbar .brand { font-size:var(--md); }
   .hero-copy { position:absolute; top:9.4680851%; right:2.9109589%; width:34%; padding:0; text-align:right; }
-  .hero .actions { justify-content:flex-end; margin-top:var(--lg); }
+  .hero .actions { justify-content:flex-end; margin-top:clamp(var(--xs),calc(21cqw - var(--xl)),var(--lg)); }
 }
