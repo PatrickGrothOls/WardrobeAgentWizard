@@ -7,9 +7,21 @@
 
 **Want to use it yourself?** Paste this starter prompt into your AI application:
 
+[Open the prompt in ChatGPT](https://tinyurl.com/wardrobeagentwizard)
+
 ```text
+Use the setup prompt below to start my WardrobeAgentWizard furniture project.
+
+If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "Open a new chat in Work and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
+
+In Work or another AI environment with file downloads and command execution, carry out the setup prompt.
+
+Setup prompt:
 Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.
 ```
+
+In ChatGPT, choose **Work** before sending. If you start in ordinary Chat, the
+assistant gives you the setup text to copy into a new Work chat.
 
 **Create your next custom wardrobe with your AI Agent.**
 

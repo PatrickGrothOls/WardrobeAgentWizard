@@ -21,30 +21,16 @@ export class LandingPage {
       claude: mobile
         ? `https://claude.ai/code/new?q=${encodeURIComponent(this.prompt.value)}`
         : `claude://cowork/new?q=${encodeURIComponent(this.prompt.value)}`,
-      codex: mobile ? "#start" : `codex://new?prompt=${encodeURIComponent(this.prompt.value)}`,
+      chatgpt: `https://chatgpt.com/?q=${encodeURIComponent(this.prompt.value)}`,
     };
     this.document.querySelectorAll("[data-prompt-launch]").forEach(link => {
       link.href = launchUrls[link.dataset.promptLaunch];
-      if (mobile && link.dataset.promptLaunch === "codex") {
-        link.addEventListener("click", event => this.openMobileCodex(event));
-      }
     });
     if (mobile) {
-      this.document.querySelector("#hero-launch-hint").textContent = "Claude prefills. Codex copies.";
       this.document.querySelector("#setup-launch-hint").textContent =
-        "Claude opens a new Code session; Claude Code access is required. For Codex, copy the prompt, then open a new task and paste.";
+        "In ChatGPT, choose Work before sending. Claude opens Code and requires Claude Code access.";
     }
     this.document.querySelector("#copy-prompt").addEventListener("click", () => this.copy());
-  }
-
-  async openMobileCodex(event) {
-    event.preventDefault();
-    const handoff = this.document.querySelector("#codex-mobile-handoff");
-    handoff.hidden = false;
-    if (await this.copy()) {
-      this.status.textContent = "Prompt copied. Open Codex, choose a project, then paste.";
-      this.document.querySelector("#open-codex").focus();
-    }
   }
 
   async copy() {
@@ -52,14 +38,12 @@ export class LandingPage {
     try {
       if (!this.clipboard) throw new Error("Clipboard unavailable");
       await this.clipboard.writeText(this.prompt.value);
-      this.status.textContent = "Copied. Paste it into a fresh chat in your AI work application.";
-      return true;
+      this.status.textContent = "Copied. Paste it into your AI. In ChatGPT, choose Work before sending.";
     } catch {
       this.document.querySelector("#prompt-details").open = true;
       this.prompt.focus();
       this.prompt.select();
       this.status.textContent = "Select and copy the prompt below, then paste it into your AI work application.";
-      return false;
     }
   }
 }
