@@ -44,9 +44,10 @@
           <a data-prompt-launch="claude" class="button primary" href="#prompt-details" aria-label="Start in Claude"><img class="provider-logo" src="./media/agent-logos/claude.svg" width="21" height="21" alt="">Claude</a>
           <a data-prompt-launch="codex" class="button primary" href="#prompt-details" aria-label="Start in Codex"><img class="provider-logo" src="./media/agent-logos/codex.svg" width="21" height="21" alt="">Codex</a>
         </div>
-        <p class="small">Claude opens Cowork. Codex opens a new chat. Review the prompt, then press Send to begin.</p>
+        <p class="small" id="setup-launch-hint">Claude opens Cowork. Codex opens a new chat. Review the prompt, then press Send to begin.</p>
         <button class="text-link copy-prompt" id="copy-prompt" type="button">Copy starter prompt</button>
         <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        <p id="codex-mobile-handoff" hidden><a class="text-link" id="open-codex" href="https://chatgpt.com/codex">Open Codex</a></p>
         <details id="prompt-details"><summary>Read the starter prompt</summary><label class="visually-hidden" for="starter-prompt">Starter prompt</label><textarea id="starter-prompt" readonly rows="5">Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.</textarea></details>
         <details><summary>Will this work with my AI?</summary><p>Use an AI work environment that can download files and run commands. Setup supports macOS Apple Silicon and Linux x86-64, including hosted workspaces. Native Windows isn't supported. Allow about 4 GB free plus project space.</p><a class="text-link" href="https://github.com/PatrickGrothOls/WardrobeAgentWizard/blob/main/START_HERE.md">Setup details and limitations</a></details>
         <details><summary>What will the skill create?</summary><p>The workflow covers measurements, 3D design, part files, supported hardware machining and cutting information. Your agent asks for missing measurements and workshop details. Designs and manufacturing files must be checked before cutting.</p></details>
