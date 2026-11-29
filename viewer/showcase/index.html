@@ -22,9 +22,9 @@
       <div class="hero-copy"><h1 id="hero-title"><span class="hero-headline-line">Made for the room</span><span class="hero-headline-line"><span class="headline-emphasis">NOT</span> for the masses</span></h1>
         <div class="actions provider-actions" aria-label="Choose your AI">
           <a data-prompt-launch="claude" class="button primary" href="#start" aria-label="Start in Claude" aria-describedby="hero-launch-hint"><img class="provider-logo" src="./media/agent-logos/claude.svg" width="21" height="21" alt="">Claude</a>
-          <a data-prompt-launch="codex" class="button primary" href="#start" aria-label="Start in Codex" aria-describedby="hero-launch-hint"><img class="provider-logo" src="./media/agent-logos/codex.svg" width="21" height="21" alt="">Codex</a>
+          <a data-prompt-launch="chatgpt" class="button primary" href="#start" aria-label="Start in ChatGPT" aria-describedby="hero-launch-hint"><img class="provider-logo" src="./media/agent-logos/openai.svg" width="21" height="21" alt="">ChatGPT</a>
         </div>
-        <p class="small launch-hint" id="hero-launch-hint">Opens your desktop app.</p>
+        <p class="small launch-hint" id="hero-launch-hint">Choose Work in ChatGPT.</p>
         <a class="text-link" href="#start">Use another AI</a>
       </div>
     </section>
@@ -42,13 +42,19 @@
       <div class="start-panel"><p>Start a fresh chat. Your agent sets up the skill, then guides you through your space and design.</p>
         <div class="agent-actions provider-actions" aria-label="Choose your AI">
           <a data-prompt-launch="claude" class="button primary" href="#prompt-details" aria-label="Start in Claude"><img class="provider-logo" src="./media/agent-logos/claude.svg" width="21" height="21" alt="">Claude</a>
-          <a data-prompt-launch="codex" class="button primary" href="#prompt-details" aria-label="Start in Codex"><img class="provider-logo" src="./media/agent-logos/codex.svg" width="21" height="21" alt="">Codex</a>
+          <a data-prompt-launch="chatgpt" class="button primary" href="#prompt-details" aria-label="Start in ChatGPT"><img class="provider-logo" src="./media/agent-logos/openai.svg" width="21" height="21" alt="">ChatGPT</a>
         </div>
-        <p class="small" id="setup-launch-hint">Claude opens Cowork. Codex opens a new chat. Review the prompt, then press Send to begin.</p>
+        <p class="small" id="setup-launch-hint">In ChatGPT, choose Work before sending. Claude opens Cowork.</p>
         <button class="text-link copy-prompt" id="copy-prompt" type="button">Copy starter prompt</button>
         <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-        <p id="codex-mobile-handoff" hidden><a class="text-link" id="open-codex" href="https://chatgpt.com/codex">Open Codex</a></p>
-        <details id="prompt-details"><summary>Read the starter prompt</summary><label class="visually-hidden" for="starter-prompt">Starter prompt</label><textarea id="starter-prompt" readonly rows="5">Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.</textarea></details>
+        <details id="prompt-details"><summary>Read the starter prompt</summary><label class="visually-hidden" for="starter-prompt">Starter prompt</label><textarea id="starter-prompt" readonly rows="5">Use the setup prompt below to start my WardrobeAgentWizard furniture project.
+
+If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "Open a new chat in Work and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
+
+In Work or another AI environment with file downloads and command execution, carry out the setup prompt.
+
+Setup prompt:
+Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.</textarea></details>
         <details><summary>Will this work with my AI?</summary><p>Use an AI work environment that can download files and run commands. Setup supports macOS Apple Silicon and Linux x86-64, including hosted workspaces. Native Windows isn't supported. Allow about 4 GB free plus project space.</p><a class="text-link" href="https://github.com/PatrickGrothOls/WardrobeAgentWizard/blob/main/START_HERE.md">Setup details and limitations</a></details>
         <details><summary>What will the skill create?</summary><p>The workflow covers measurements, 3D design, part files, supported hardware machining and cutting information. Your agent asks for missing measurements and workshop details. Designs and manufacturing files must be checked before cutting.</p></details>
         <details><summary>Do I need a CNC at home?</summary><p>No. You need access to a workshop or supplier that can cut the parts. My build used the CNC at Maker in Copenhagen.</p></details>

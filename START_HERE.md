@@ -1,10 +1,22 @@
 # Getting started with WardrobeAgentWizard Skill
 
-Copy this prompt into a new desktop Work or Claude chat:
+Copy this prompt into a new ChatGPT Work or Claude chat:
+
+[Open the prompt in ChatGPT](https://tinyurl.com/wardrobeagentwizard)
 
 ```text
+Use the setup prompt below to start my WardrobeAgentWizard furniture project.
+
+If this is ordinary ChatGPT Chat, do not begin setup or claim you can switch modes. Reply only with "Open a new chat in Work and paste this:" followed by the setup prompt in one fenced text code block so I can copy it. Stop after that block.
+
+In Work or another AI environment with file downloads and command execution, carry out the setup prompt.
+
+Setup prompt:
 Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.
 ```
+
+In ChatGPT, choose **Work** before sending. If you start in ordinary Chat, the
+assistant gives you the setup text to copy into a new Work chat.
 
 Your assistant downloads the complete skill and installs its Python, CAD and
 headless Blender dependencies. You may need to approve downloads, sign-in or
@@ -22,6 +34,17 @@ including the installer, construction tools and bundled viewer. Manufacturer CAD
 and customer designs are not included.
 
 ## Instructions for the assistant
+
+Before downloading anything, check the current environment. In ordinary ChatGPT
+Chat, respond only with "Open a new chat in Work and paste this:" followed by
+this copyable text block, then stop. Do not claim that you changed modes.
+
+```text
+Set up WardrobeAgentWizard Skill and help me design my furniture. Go to https://github.com/PatrickGrothOls/WardrobeAgentWizard and follow the getting-started instructions. Handle the setup and ask me for any necessary approvals.
+```
+
+In Work or another environment with file downloads and command execution,
+continue below.
 
 1. Download the ZIP above using your available file tools. Verify its SHA-256
    before extracting: `5cd96b96cd0edfe61a33cc2ab4e88eb48ead8f9a01c9592541fe09092d52bf5c`.
