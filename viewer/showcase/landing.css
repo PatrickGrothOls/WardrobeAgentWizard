@@ -31,8 +31,8 @@ nav a:hover { color:var(--accent); }
 .start-title>p:last-child { margin-top:var(--md); max-width:28ch; color:var(--muted); }
 .start-panel>p { max-width:42ch; }
 .agent-actions { margin-block:var(--lg) var(--md); }
-.provider-actions { display:flex; flex-wrap:wrap; gap:var(--xs); }
-.provider-actions .button { gap:var(--xs); padding-inline:var(--xs); }
+.provider-actions { --provider-height:2.75rem; display:flex; flex-wrap:wrap; gap:var(--xs); }
+.provider-actions .button { min-height:var(--provider-height); gap:var(--xs); padding:var(--xs); }
 .provider-logo { width:var(--md); height:var(--md); object-fit:contain; flex-shrink:0; filter:invert(1); }
 [data-prompt-launch="claude"] { color:var(--surface); background:var(--claude); }
 [data-prompt-launch="claude"]:hover { background:var(--claude-hover); }
