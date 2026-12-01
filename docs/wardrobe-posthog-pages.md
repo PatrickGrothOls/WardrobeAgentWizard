@@ -11,11 +11,11 @@ No source branch is merged by this publication.
 - [x] Refresh the published branch and create the isolated publication tree.
 - [x] Build with the public project token and verify all local checks.
 - [x] Copy the build without removing existing static assets.
-- [ ] Publish and verify the site and live event receipt.
+- [x] Publish and verify the site and live event receipt.
 
 ## Current state
 
-Prepared for publication. The dashboard remains private. The public ingestion
+Published and verified. The dashboard remains private. The public ingestion
 token cannot read reports. Source configuration and local verification live on
 `codex/wardrobe-posthog`.
 
@@ -25,3 +25,6 @@ token cannot read reports. Source configuration and local verification live on
 2. Used the current Pages route; no hosting or access change is introduced.
 3. This release adds the approved hero and minimal analytics. Counts represent
    page views and button clicks, not installation or successful furniture creation.
+4. The first release removed a required hash input. The correction retains it;
+   the completed Pages build and actual page-view/copy/launch receipt were checked.
+   Private counts are not included in this publication log.
