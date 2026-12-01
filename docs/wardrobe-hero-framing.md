@@ -16,14 +16,14 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-The desktop photo card is enlarged to 38.2vw and extends beyond the right edge, so the viewport chops its tilted side. Rounded corners, shadow and existing text framing remain. Portrait tablet and phone positioning is unchanged. The final layouts were visually reviewed at 1440px, 1024px, 820px and 390px widths, with no document overflow. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
+The desktop photo card now tilts 13 degrees, retaining its 38.2vw size and right-edge crop. Rounded corners, shadow and text framing remain. Portrait tablet and phone positioning and 7-degree rotation are unchanged. Final captures were visually reviewed at 1440px, 820px and 390px widths, with no document overflow. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Enlarge the desktop photo card again and let the viewport crop its right side.
-- [x] Retain the rounded corners, tilt, shadow and existing portrait layout.
+- [x] Increase the desktop card tilt from 7 to 13 degrees.
+- [x] Preserve the larger card, right-edge crop and existing portrait layout.
 - [x] Inspect and capture desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused viewport-crop adjustment.
+- [x] Rebuild and commit the focused tilt adjustment.
 
 ## Approved direction and proportions
 
@@ -39,10 +39,10 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Tablet copy / viewport | 820px minus 2 × 89px | 642px / 820px |
 | Mobile copy / viewport | 390px minus 2 × 21px | 348px / 390px |
 | Desktop heading | 5.5% of viewport width | 79.2px, two equal lines |
-| Desktop photo-card margins | Centre the rotated card in the 992px stage | 208.96px above and below |
+| Desktop photo-card margins | Centre the card rotated 13 degrees in the 992px stage | 185.25px above and below |
 | Desktop photo-card width | Golden 38.2vw subdivision | 550.08px at 1440px, 20.1% wider than the preceding version |
 | Desktop card / stage area before viewport crop | 550.08 × 510.85px / (1440 × 992px) | 19.7% card / 80.3% remaining stage; 38.2% horizontal and 51.5% vertical fill before rotation |
-| Desktop rotated edge crop | Card right minus viewport width | 1558.08px minus 1440px = 118.08px beyond the viewport |
+| Desktop rotated edge crop | Card right minus viewport width | 1579.41px minus 1440px = 139.41px beyond the viewport |
 | Desktop copy centre | 720px minus the existing 89px token | 631px |
 | Desktop CAD margins | Centre the 645.98px image in the 992px stage | 173.01px above and below |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
@@ -54,7 +54,7 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the desktop edge-crop change. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check verified text clearance and intentional edge cropping. There is no document overflow at these widths. Portrait card positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier 320px prompt/control check, 200% root-text check and console check remain separate evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after increasing the desktop rotation. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. The tilted desktop card clears the headline and retains the intentional edge crop. There is no document overflow at these widths. Portrait card positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier 1024px layout check, 320px prompt/control check, 200% root-text check and console check remain separate evidence.
 
 The current hero loads about 346 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the newly supplied 1280 × 1186 photograph converted to WebP. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. Previous photo assets are retained but no longer loaded by the hero.
 
@@ -77,3 +77,5 @@ Validation: the fresh showcase build and diff whitespace check passed after the 
 13. 2026-12-01: Reviewed final captures at 1440px, 1024px, 820px and 390px widths. All four wardrobe bays remain readable; the desktop text clears both illustrations. Showcase build and whitespace check passed. Captures and measurement receipts are in the Codex `hero-site-2026-12-01/larger-rounded-card` artifact directory.
 14. 2026-12-01: User requested a still larger card whose tilted corner is chopped by the viewport edge. Set desktop width to the 38.2vw golden subdivision and offset its right side by the existing negative 89px token. The hero's existing clipping creates the edge crop; the photograph, headline and portrait framing remain unchanged.
 15. 2026-12-01: Visually reviewed all three final captures and the smaller desktop layout. Confirmed the card bleeds past the desktop viewport while the document remains within its width. Showcase build passed; current evidence is in the Codex `hero-site-2026-12-01/edge-cropped-card` artifact directory.
+16. 2026-12-01: User requested more tilt. Increased desktop rotation from 7 to the Fibonacci step of 13 degrees; retained card scale, edge crop and portrait rotation.
+17. 2026-12-01: Reviewed fresh desktop, tablet and phone captures and passed the showcase build. Verified desktop card/headline separation, intentional viewport clipping and zero document overflow. Evidence is in the Codex `hero-site-2026-12-01/stronger-tilt` artifact directory.
