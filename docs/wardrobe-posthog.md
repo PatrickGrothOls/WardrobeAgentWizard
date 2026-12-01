@@ -14,14 +14,15 @@ The version-only Google Form and GitHub bug reporting remain separate.
 - [x] Add limited page-view and named click events without sending prompts or launch URLs.
 - [x] Verify privacy filtering, disabled previews, and unchanged native link behavior.
 - [x] Build and review the focused diff, then commit the implementation.
-- [ ] Connect Patrick's PostHog account and choose the project.
-- [ ] Enable cookieless ingestion, add the public project token and create private reporting.
+- [x] Connect Patrick's PostHog account and choose the project.
+- [x] Enable cookieless ingestion, add the public project token and create private reporting.
 - [ ] Publish and verify real events in the private dashboard.
 
 ## Current state
 
-Implementation is prepared and locally verified. No tracking is live and no
-PostHog account is connected. Account/project activation and publication remain.
+The signed-in EU project is configured and the private dashboard is created.
+Publication and live receipt remain. Browser administration was used because
+the account is not connected through the plugin.
 The new branch starts from hero commit `1e35ebce`; refreshed `origin/main` is an
 ancestor, so the approved layout is preserved. The official SDK is pinned to
 `posthog-js` 1.456.4. No account secret belongs in the website source.
@@ -85,8 +86,9 @@ SDK enrichment. Respect browser DNT and Global Privacy Control by not starting.
 The build reads `VITE_POSTHOG_PROJECT_TOKEN`, `VITE_POSTHOG_API_HOST` and
 `VITE_POSTHOG_HOSTNAME`; an example is next to the showcase entry point.
 The project token is intentionally public and is not an account API key.
-Only the configured public hostname sends events. An unset token leaves all
-tracking off. Never use an account API key in a `VITE_` variable.
+Only the configured public hostname sends events. The default is the site's
+public write-only project token; an explicitly empty environment value disables
+tracking. Never use an account API key in a `VITE_` variable.
 
 In PostHog, enable Settings > Project > Web analytics > Enable cookieless
 tracking before publishing a configured build. Otherwise PostHog ignores these
@@ -97,6 +99,15 @@ Private reporting should show daily visitors/page views, source domains,
 ChatGPT versus Claude clicks, hero versus setup clicks, and same-day conversion
 from a page view to an agent launch. Filter by hostname when several sites
 share the free project. Do not interpret clicks as installed or active skills.
+
+## Project setup
+
+- EU project `377779`; no payment method or paid feature was added.
+- Automatic capture, heatmaps, web vitals and recordings are off.
+- Cookieless ingestion is enabled. Public dashboard sharing is off.
+- Dashboard: <https://eu.posthog.com/project/377779/dashboard/1169760>.
+- Saved insight `BWvGJID7` shows the last 30 days, filtered by hostname and path.
+- Empty results are expected until deployment; sample rows are not real traffic.
 
 Sources: [SDK](https://posthog.com/docs/libraries/js),
 [configuration](https://posthog.com/docs/libraries/js/config),
