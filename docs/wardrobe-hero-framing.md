@@ -16,14 +16,14 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-The photo now uses an intermediate 38.2vw size, retaining the complete wardrobe and 21-degree tilt. The CAD is verified as the original Fusion screenshot, with the added perspective skew removed. Desktop copy remains centred, and portrait layouts are unchanged. Final desktop, tablet and phone captures were reviewed, including a narrower desktop check. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Publication is a separate step.
+Desktop now reads diagonally from the raised CAD at top left to the photo at bottom right. The CAD height matches the photo card before rotation; the photo's lower corner crosses the viewport edge. The verified original Fusion screenshot keeps its correct proportions. Desktop copy remains centred, and portrait layouts are unchanged. Final desktop, tablet and phone captures were reviewed, including a narrower desktop check. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Trace the CAD image to its original Fusion capture and verify its source.
-- [x] Remove the screenshot perspective distortion and set an intermediate photo size.
+- [x] Match the CAD height to the photo card's height before rotation.
+- [x] Place the CAD at the top left and anchor the photo to the bottom right with a cropped corner.
 - [x] Inspect and capture desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused source and framing correction.
+- [x] Rebuild and commit the focused diagonal-composition adjustment.
 
 ## Approved direction and proportions
 
@@ -31,7 +31,7 @@ The user selected concept 4, then approved substituting CAD and the finished roo
 
 ## Proportions and rendered review
 
-The selected composition, rather than a generic content/whitespace target, determines the primary ratio. Desktop copy is centred in 58% of the viewport. The photo uses the golden 38.2vw subdivision, between the preceding 34vw and 48.6vw versions. Its centre sits at 63.6% of the stage height to preserve the complete wardrobe and text clearance. The CAD uses 48.6vw height and a 123px left crop without perspective distortion. Mobile and tablet portrait retain their existing diagonal composition.
+The dominant relationship is CAD scale versus the finished result along a top-left to bottom-right axis. Both desktop artwork heights derive from the photo's 1186:1280 aspect ratio plus its 8px frame. The CAD uses a 34px left crop and an 89px top inset. The photo keeps its 38.2vw width and 21-degree tilt, with a bottom offset derived from the rotated corner's extension, less the 21px crop token. Desktop copy remains centred in 58% of the viewport. Mobile and tablet portrait retain their existing diagonal composition.
 
 | Relationship | Derivation | Rendered value |
 | --- | --- | --- |
@@ -39,14 +39,15 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Tablet copy / viewport | 820px minus 2 × 89px | 642px / 820px |
 | Mobile copy / viewport | 390px minus 2 × 21px | 348px / 390px |
 | Desktop heading | 4.5% of viewport width | 64.8px, two equal lines |
-| Desktop photo-card bounds | Rotate 21 degrees around the lower 63.6% centre | 293.88px top and 967.93px bottom in the 992px stage |
+| Desktop photo-card bounds | Rotate 21 degrees above the bottom-right anchor | 338.81px top and 1012.87px bottom in the 992px stage |
 | Desktop photo-card width | Golden 38.2vw subdivision | 550.08px at 1440px, 12.4% wider than the preceding small version |
 | Desktop card / stage area before corner crop | 550.08 × 510.85px / (1440 × 992px) | 19.7% card / 80.3% remaining stage; 38.2% horizontal and 51.5% vertical fill before rotation |
 | Desktop rotated corner crop | Card right minus viewport width | 1568.27px minus 1440px = 128.27px beyond the viewport; the complete wardrobe stays visible |
 | Desktop copy centre | Half of the viewport | 720px |
-| Desktop CAD scale | 48.6vw with an 89% stage-height cap | 699.84px tall, uniformly scaled |
-| Desktop CAD margins | Centre the 699.84px screenshot in the 992px stage | 146.08px above and below |
-| Desktop visible CAD reach | Right edge after the existing 123px left crop | 519.42px |
+| Desktop artwork-height match | ((550.08px minus 16px frame) × 1186 / 1280) + 16px frame | CAD 510.852px / photo card 510.852px = 1:1 before rotation |
+| Desktop CAD placement | Existing 89px top / negative 34px left tokens | Top 89px, bottom 599.85px, visible right edge 434.95px |
+| Desktop CAD area before side crop | 468.95 × 510.85px / (1440 × 992px) | 16.8% CAD / 83.2% remaining stage; 32.6% horizontal and 51.5% vertical fill |
+| Desktop lower-corner crop | Rotated card bottom minus stage height | 1012.87px minus 992px = 20.87px |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
 | Mobile copy / stage centre | Centre between equal artwork bands | 466.64px / 466.64px |
 | Tablet CAD / copy gap | Copy top minus CAD bottom | 34px, reduced from 68px |
@@ -56,7 +57,7 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the visibility adjustment. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check verified control clearance after tightening pill spacing. All four finished wardrobe sections are visible and there is no document overflow at these widths. Portrait positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier 320px prompt/control check, 200% root-text check and console check remain separate evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the matched diagonal adjustment. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check confirmed matched heights there too: 363.609px for each artwork. Both desktop sizes intentionally crop the lower photo corner by approximately 21px and have no document overflow. Portrait positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. Earlier control, enlarged-text and console checks remain separate evidence.
 
 The current hero loads about 346 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the newly supplied 1280 × 1186 photograph converted to WebP. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. Previous photo assets are retained but no longer loaded by the hero.
 
@@ -89,3 +90,5 @@ Validation: the fresh showcase build and diff whitespace check passed after the 
 21. 2026-12-01: Final desktop review shows the complete four-bay wardrobe and additional CAD bays. Tightened button padding and type only between 1024px and 1200px to avoid the artwork at narrower desktop sizes, preserving 44px height. Reviewed all three saved captures and the smaller desktop, then passed the showcase build. Evidence is in the Codex `hero-site-2026-12-01/full-wardrobe-more-cad` artifact directory.
 22. 2026-12-01: User questioned the CAD authenticity and requested a middle-ground photo size. Verified `export_hero_media.py` reads the original `20261019T175020Z/wardrobe-model.png`; its capture report identifies `Vilja værelse/wardrobe_full.step`. The hero is a cropped Fusion screenshot, not a generative image or live CAD model. Removed the misleading CSS perspective distortion. Increased the photo from 34vw to 38.2vw and lowered it enough to retain the complete wardrobe while preserving tilt and the blank upper-corner crop.
 23. 2026-12-01: Confirmed exact alpha and visible RGB pixel correspondence with the source export. Reviewed fresh desktop, tablet and phone captures plus the narrower desktop. The complete wardrobe remains visible, and the showcase build passed. Current evidence is in the Codex `hero-site-2026-12-01/middle-scale-original-cad` artifact directory.
+24. 2026-12-01: User requested a top-left to bottom-right visual journey, matched artwork scale and a bottom-right corner crop. Both artwork heights now derive from the real photo's 1186:1280 aspect ratio plus its frame. CAD is raised to the existing 89px top inset and brought inward. The photo is bottom-anchored, with its rotated lower corner crossing the viewport by approximately the existing 21px token. Portrait framing remains unchanged.
+25. 2026-12-01: Verified equal artwork heights at desktop and narrower desktop sizes, the approximately 21px lower-corner crop and no document overflow. Visually reviewed all three saved captures and passed the showcase build. Current evidence is in the Codex `hero-site-2026-12-01/matched-diagonal` artifact directory.
