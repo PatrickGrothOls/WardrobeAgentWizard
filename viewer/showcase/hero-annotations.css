@@ -11,6 +11,7 @@
 .hero-annotation-finished { right:var(--xxl); top:var(--hero-photo-note-top); width:calc(4 * var(--xxl) + var(--xl)); }
 .hero-connector { position:absolute; width:var(--xxl); pointer-events:none; color:#a3917c; }
 .hero-connector svg { display:block; width:100%; height:100%; overflow:visible; }
+.hero-connector .hero-connector-compact,.hero-connector-phone { display:none; }
 .hero-connector path { fill:none; stroke:currentColor; stroke-width:1.25; vector-effect:non-scaling-stroke; }
 .hero-connector::after { content:""; position:absolute; right:var(--xs); width:var(--xs); height:var(--xs); border-radius:50%; background:currentColor; box-shadow:0 0 0 1.5px #fff8ef; }
 .hero-connector-cad { left:calc(var(--xxl) + var(--xl)); top:calc(var(--hero-art-height) + var(--xxl) - var(--sm)); height:calc(var(--hero-cad-note-top) - var(--hero-art-height) - var(--xxl)); }
@@ -24,24 +25,44 @@
   .hero-annotation-finished { right:var(--xl); width:calc(4 * var(--xxl)); }
 }
 @media (min-width:64rem) and (max-height:50rem) {
-  .hero-connector { display:none; }
+  .hero { --hero-photo-note-top:var(--xxl); }
   .hero-annotation-finished { left:50%; right:auto; top:var(--xxl); }
+  /* The short-window leader meets the photo's left edge, 17% below its top corner. */
+  .hero-connector-finished { width:var(--xl); right:calc(var(--hero-photo-width) * .96679 - var(--hero-art-height) * .118261 - var(--xl)); height:calc(100% + var(--md) - var(--hero-art-height) * .9680814 - var(--hero-photo-width) * .179184 - var(--hero-photo-leader-top)); }
+  .hero-connector-finished .hero-connector-standard { display:none; }
+  .hero-connector-finished .hero-connector-compact { display:block; }
+  .hero-connector-finished::after { right:calc(-1 * var(--xs) / 2); bottom:calc(-1 * var(--xs) / 2); }
+}
+@media (min-width:75.001rem) and (max-height:50rem) {
+  .hero-connector-finished { right:calc(var(--hero-photo-width) * .96679 - var(--hero-art-height) * .118261 - var(--xl) - var(--md)); }
 }
 @media (max-width:63.999rem) and (orientation:portrait), (max-width:47.999rem) {
-  .hero-connector { display:none; }
   .hero-annotation-cad { left:calc(50% + var(--sm)); right:var(--xl); top:calc(var(--xl) + 2 * var(--xxl)); width:auto; }
   .hero-annotation-finished { left:var(--xl); right:auto; top:calc(100% - var(--xl) - var(--hero-art-height)); width:calc(3 * var(--xxl)); gap:var(--sm); }
   .hero-annotation-finished .hero-annotation-title { font-size:var(--md); }
+  .hero-connector .hero-connector-standard { display:none; }
+  .hero-connector .hero-connector-compact { display:block; }
+  .hero-connector-cad { left:calc(var(--hero-art-height) * .91796875); top:calc(var(--xl) + 2 * var(--xxl) + var(--xl) / 2); width:calc(50% - var(--hero-art-height) * .91796875); height:calc(var(--xxl) + var(--sm)); }
+  .hero-connector-cad::after { left:calc(-1 * var(--xs) / 2); top:auto; bottom:calc(-1 * var(--xs) / 2); right:auto; }
+  .hero-connector-finished { left:calc(3 * var(--xxl)); right:auto; top:calc(100% - var(--xl) - var(--hero-art-height) + var(--xl) / 2); width:calc(55% - var(--xl) + var(--sm) - 3 * var(--xxl)); height:var(--xl); }
+  .hero-connector-finished::after { right:calc(-1 * var(--xs) / 2); bottom:calc(-1 * var(--xs) / 2); }
 }
 @media (max-width:47.999rem) {
+  /* The return meets the framed photo 20% along its bottom edge, rotated by seven degrees. */
+  .hero { --hero-phone-cad-note-left:calc(50% + var(--sm)); --hero-phone-photo-width:calc((var(--hero-phone-photo-height) - 2 * var(--xs)) * 1280 / 1186 + 2 * var(--xs)); --hero-phone-return-top:calc(var(--md) + var(--hero-phone-photo-height) * .996273 - var(--hero-phone-photo-width) * .036561); }
   .hero-annotation { gap:var(--sm); }
   .hero-annotation-icon { width:var(--lg); height:var(--lg); }
   .hero-annotation-title { font-size:var(--md); }
-  .hero-annotation-cad { display:block; top:calc(var(--xl) + var(--lg)); right:var(--md); font-size:var(--sm); }
+  .hero-annotation-cad { display:block; top:calc(var(--xl) + var(--lg)); left:var(--hero-phone-cad-note-left); right:var(--md); font-size:var(--sm); }
   .hero-annotation-cad .hero-annotation-icon { margin-bottom:var(--sm); }
   .hero-finished { position:relative; grid-row:3; align-self:start; justify-self:end; margin-top:var(--md); bottom:auto; }
   .hero-annotation-finished { position:relative; grid-row:4; inset:auto; width:calc(100% - 2 * var(--md)); margin:0 auto var(--lg); }
+  .hero-connector-side { display:none; }
+  .hero-connector-phone { display:block; }
+  .hero-connector-cad { left:calc(var(--hero-art-height) * .91796875 - var(--xl)); top:calc(var(--xl) + 2 * var(--lg) + var(--xs)); width:calc(var(--hero-phone-cad-note-left) + var(--lg) / 2 - var(--hero-art-height) * .91796875 + var(--xl)); height:calc(var(--xxl) + var(--xl)); }
+  .hero-connector-finished { grid-row:3; left:calc(var(--md) + var(--lg) / 2); top:var(--hero-phone-return-top); width:calc(100vw - 2 * var(--md) - var(--lg) / 2 - var(--hero-phone-photo-width) * .797764 - var(--hero-phone-photo-height) * .060935); height:calc(var(--hero-art-height) + var(--xl) + var(--md) - var(--sm) - var(--hero-phone-return-top)); }
+  .hero-connector-finished::after { top:calc(-1 * var(--xs) / 2); bottom:auto; }
 }
 @media (max-width:23.999rem) {
-  .hero-annotation-cad { left:calc(50% + var(--lg)); }
+  .hero { --hero-phone-cad-note-left:max(calc(50% + var(--lg)),calc(var(--hero-art-height) * .91796875 - var(--xl) + var(--sm))); }
 }
