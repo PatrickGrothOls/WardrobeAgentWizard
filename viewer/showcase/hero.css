@@ -1,0 +1,40 @@
+/* Scope: The approved oversized CAD/photo hero, provider actions and header. */
+.site-header { position:absolute; inset:0 0 auto; z-index:3; }
+.site-header .topbar { display:flex; align-items:center; justify-content:space-between; gap:var(--md); padding-block:var(--lg); }
+.topbar .brand { font-size:var(--md); font-weight:700; }
+.header-repository { font-size:1rem; font-weight:600; text-decoration:none; }
+.header-repository:hover { color:var(--accent); }
+.hero { position:relative; isolation:isolate; overflow:clip; min-height:min(100svh,62rem); background:radial-gradient(ellipse at 50% 50%,#fff8ef,#fcf0e3); }
+.hero-art { position:absolute; z-index:-1; pointer-events:none; user-select:none; }
+.hero-art img { height:100%; width:auto; max-width:none; }
+.hero-cad { height:44.86vw; max-height:79.7%; left:-10.8vw; bottom:5%; }
+.hero-cad img { filter:drop-shadow(0 .8125rem .8125rem #34271b18); }
+.hero-finished { height:48.33vw; max-height:86%; left:71%; top:7%; }
+.hero-copy { position:relative; width:min(58%,58rem); margin-inline:auto; padding:clamp(12rem,30svh,20rem) 0 var(--xxl); text-align:center; }
+.hero h1 { font-size:clamp(2.625rem,5.5vw,5.75rem); font-weight:700; line-height:1.12; letter-spacing:-.045em; }
+.hero-headline-line { display:block; }
+.headline-emphasis { color:#b04a29; }
+.hero-description { margin-top:var(--lg); font-size:clamp(1rem,2.27vw,2.375rem); line-height:1.4; letter-spacing:-.025em; text-wrap:balance; }
+.hero .actions { justify-content:center; gap:var(--sm); margin-top:var(--lg); }
+.hero .provider-actions .button { max-width:100%; padding-inline:var(--md); }
+.hero .launch-hint { margin-top:var(--sm); color:var(--muted); }
+@media (min-width:48rem) and (max-width:63.999rem) and (orientation:portrait) {
+  .hero { min-height:0; }
+  .hero-cad { height:29.375rem; max-height:none; top:8.75rem; bottom:auto; left:-13.75rem; }
+  .hero-finished { height:33rem; max-height:none; top:var(--xl); left:55%; }
+  .hero-copy { width:calc(100% - 2 * var(--xxl)); padding-top:40.3125rem; padding-bottom:var(--xl); }
+  .hero h1 { font-size:clamp(2.625rem,7vw,3.625rem); }
+  .hero-description { font-size:var(--md); }
+}
+@media (max-width:47.999rem) {
+  .site-header .topbar { width:calc(100% - 2 * var(--md)); padding-block:var(--md); }
+  .topbar .brand,.header-repository { font-size:1rem; }
+  .hero { min-height:0; }
+  .hero-cad { height:18.75rem; max-height:none; top:6.25rem; bottom:auto; left:-5.5625rem; }
+  .hero-finished { height:21.25rem; max-height:none; top:3.4375rem; left:55%; }
+  .hero-copy { width:calc(100% - 2 * var(--md)); padding:26.875rem 0 var(--xl); }
+  .hero h1 { font-size:clamp(1.625rem,7.2vw,3.4375rem); }
+  .hero-description { margin:var(--md) auto 0; max-width:32ch; font-size:1rem; }
+  .hero .actions { gap:var(--xs); margin-top:var(--md); }
+  .hero .provider-actions .button { padding-inline:var(--sm); }
+}
