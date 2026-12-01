@@ -5,8 +5,9 @@
 .hero-annotation-copy { display:block; min-width:0; color:#5f554d; }
 .hero-annotation-title { display:block; color:var(--ink); font-size:calc(var(--md) * 1.272); line-height:1.2; letter-spacing:-.035em; margin-bottom:var(--xs); }
 .hero-annotation-copy strong { font-weight:700; }
+.hero-annotation-copy .hero-annotation-emphasis { color:var(--ink); font-weight:800; }
 .hero-skill-name { display:inline-block; max-width:100%; overflow-wrap:anywhere; vertical-align:top; }
-.hero-annotation-copy > span > strong { white-space:nowrap; }
+.hero-annotation-finished .hero-annotation-copy > span > strong { white-space:nowrap; }
 .hero-annotation-cad { left:calc(var(--xxl) + var(--lg)); top:var(--hero-cad-note-top); }
 .hero-annotation-finished { right:var(--xxl); top:var(--hero-photo-note-top); width:calc(4 * var(--xxl) + var(--xl)); }
 .hero-connector { position:absolute; width:var(--xxl); pointer-events:none; color:#a3917c; }
@@ -53,7 +54,7 @@
   .hero-annotation { gap:var(--sm); }
   .hero-annotation-icon { width:var(--lg); height:var(--lg); }
   .hero-annotation-title { font-size:var(--md); }
-  .hero-annotation-cad { display:block; top:calc(var(--xl) + var(--lg)); left:var(--hero-phone-cad-note-left); right:var(--md); font-size:var(--sm); }
+  .hero-annotation-cad { display:block; top:calc(var(--xl) + var(--lg)); left:var(--hero-phone-cad-note-left); right:var(--sm); font-size:var(--sm); }
   .hero-annotation-cad .hero-annotation-icon { margin-bottom:var(--sm); }
   .hero-finished { position:relative; grid-row:3; align-self:start; justify-self:end; margin-top:var(--md); bottom:auto; }
   .hero-annotation-finished { position:relative; grid-row:4; inset:auto; width:calc(100% - 2 * var(--md)); margin:0 auto var(--lg); }
