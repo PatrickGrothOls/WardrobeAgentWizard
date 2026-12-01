@@ -48,6 +48,11 @@ ancestor, so the approved layout is preserved. The official SDK is pinned to
 7. Browser verification used a fake project token and intercepted every PostHog
    request. The SDK's automation filter required a normal-browser test fixture;
    production bot filtering was retained. No test events reached a real project.
+8. Live ingestion exposed a missing hash input: the initial filter removed
+   `$raw_user_agent`. Retained it and added a regression assertion. PostHog uses
+   it for the daily hash, then strips it. This demonstrates why local request
+   inspection does not establish backend receipt.
+   [Official requirements](https://github.com/PostHog/posthog/blob/master/products/ingestion/skills/resolving-ingestion-warnings/references/fixing-cookieless-warnings.md).
 
 ## Verification
 
@@ -77,7 +82,7 @@ ancestor, so the approved layout is preserved. The official SDK is pinned to
 | `starter prompt copy clicked` | Visitor requested the copy action | No prompt content; this is intent, not clipboard success |
 
 Before sending, allow only these events and their fixed reporting fields plus
-the SDK's required token and cookieless transport markers. Drop query strings,
+  the SDK's required token, user agent and cookieless transport markers. Drop query strings,
 fragments, full referrers, destination URLs, text, persistent IDs and automatic
 SDK enrichment. Respect browser DNT and Global Privacy Control by not starting.
 

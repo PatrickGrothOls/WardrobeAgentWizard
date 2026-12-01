@@ -75,6 +75,8 @@ export class LandingAnalytics {
       $process_person_profile: false,
       $current_url: this.currentUrl,
       $host: this.location.hostname,
+      // Required for the server hash; PostHog removes it after deriving identity.
+      $raw_user_agent: event.properties.$raw_user_agent,
       $pathname: this.location.pathname,
       $referring_domain: this.referringDomain || "$direct",
       $referrer: this.referringDomain ? `https://${this.referringDomain}/` : "$direct",

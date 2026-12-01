@@ -29,6 +29,7 @@ class AnalyticsFixture {
       $set: { email: "secret@example.com" },
       properties: {
         token: "phc_test", distinct_id: "$posthog_cookieless", $cookieless_mode: true,
+        $raw_user_agent: "Mozilla/5.0",
         $current_url: this.location.href, $referrer: this.document.referrer,
         $device_id: "persistent-id", $set: { name: "Visitor" },
         $elements: [{ text: "private-prompt" }], href: "claude://cowork/new?q=private-prompt",
@@ -47,6 +48,7 @@ test("only clean page/referrer context and cookieless transport fields leave the
     token: "phc_test", distinct_id: "$posthog_cookieless", $cookieless_mode: true,
     $process_person_profile: false, $current_url: "https://wardrobe.example/",
     $host: "wardrobe.example", $pathname: "/",
+    $raw_user_agent: "Mozilla/5.0",
     $referring_domain: "reddit.com", $referrer: "https://reddit.com/",
   });
   assert.equal(result.$set, undefined);
