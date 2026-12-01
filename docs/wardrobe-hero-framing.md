@@ -16,13 +16,13 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-Desktop now reads diagonally from the raised CAD at top left to the photo at bottom right. The CAD leans 13 degrees counterclockwise against the photo's 21-degree clockwise tilt. Their heights match before rotation; the photo's lower corner crosses the viewport edge. The verified original Fusion screenshot keeps its correct proportions and clears the headline after a 21px leftward adjustment. Desktop copy remains centred, and portrait layouts are unchanged. Final desktop, tablet and phone captures were reviewed, including a narrower desktop check. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Publication is a separate step.
+Desktop now reads diagonally from the raised CAD at top left to the photo at bottom right. The CAD leans 13 degrees counterclockwise against the photo's 21-degree clockwise tilt, with a larger silhouette and a softer layered shadow. Its desktop height is 55px greater than the photo card, a 10.8% increase at 1440px. The photo's lower corner crosses the viewport edge. The verified original Fusion screenshot keeps its correct proportions and clears the headline. Desktop copy remains centred; portrait artwork sizes and positions are unchanged and receive the same deeper shadow. Final desktop, tablet and phone captures were reviewed, including a narrower desktop check. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Add an opposing 13-degree counterclockwise CAD tilt, preserving proportions and scale.
+- [x] Enlarge the desktop CAD slightly and give it the photo card's layered shadow while preserving the approved tilt.
 - [x] Inspect and capture desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused rotation adjustment.
+- [x] Rebuild and commit the focused size and shadow adjustment.
 
 ## Approved direction and proportions
 
@@ -30,7 +30,7 @@ The user selected concept 4, then approved substituting CAD and the finished roo
 
 ## Proportions and rendered review
 
-The dominant relationship is CAD scale versus the finished result along a top-left to bottom-right axis. Both desktop artwork heights derive from the photo's 1186:1280 aspect ratio plus its 8px frame. The CAD uses the 55px left offset and 89px top inset, then rotates 13 degrees counterclockwise. Moving it left by the existing 21px token prevents the tilted edge from touching the headline. The photo keeps its 38.2vw width and 21-degree clockwise tilt, with a bottom offset derived from the rotated corner's extension, less the 21px crop token. Desktop copy remains centred in 58% of the viewport. Mobile and tablet portrait retain their existing diagonal composition.
+The dominant relationship is CAD scale versus the finished result along a top-left to bottom-right axis. Both desktop artwork heights derive from the photo's 1186:1280 aspect ratio plus its 8px frame, with one additional 55px token on the CAD. The CAD uses a negative 110px left anchor (two 55px tokens) and 55px top inset, then rotates 13 degrees counterclockwise. This enlarges its silhouette while keeping the right-hand edge clear of the headline. The photo keeps its 38.2vw width and 21-degree clockwise tilt, with a bottom offset derived from the rotated corner's extension, less the 21px crop token. Desktop copy remains centred in 58% of the viewport. The CAD shadow follows its transparent outline using the photo card's 13px/34px broad shadow and 8px/13px contact shadow. Mobile and tablet portrait retain their existing diagonal composition.
 
 | Relationship | Derivation | Rendered value |
 | --- | --- | --- |
@@ -43,26 +43,27 @@ The dominant relationship is CAD scale versus the finished result along a top-le
 | Desktop card / stage area before corner crop | 550.08 × 510.85px / (1440 × 992px) | 19.7% card / 80.3% remaining stage; 38.2% horizontal and 51.5% vertical fill before rotation |
 | Desktop rotated corner crop | Card right minus viewport width | 1568.27px minus 1440px = 128.27px beyond the viewport; the complete wardrobe stays visible |
 | Desktop copy centre | Half of the viewport | 720px |
-| Desktop artwork-height match | ((550.08px minus 16px frame) × 1186 / 1280) + 16px frame | CAD 510.852px / photo card 510.852px = 1:1 before rotation |
-| Desktop CAD placement | 89px top / negative 55px left anchors, then rotate −13 degrees | Rotated bounds: top 42.80px, bottom 646.05px, right 465.39px; transparent bounds extend beyond the silhouette |
-| Desktop CAD area before side crop | 468.95 × 510.85px / (1440 × 992px) | 16.8% CAD / 83.2% remaining stage; 32.6% horizontal and 51.5% vertical fill |
+| Desktop CAD / photo height | Photo height formula + existing 55px token for CAD | CAD 565.852px / photo card 510.852px = 1.108:1 before rotation |
+| Desktop CAD placement | 55px top / negative 110px left anchors, then rotate −13 degrees | Rotated bounds: top 3.83px, bottom 672.02px, right 466.42px; transparent bounds extend beyond the silhouette |
+| Desktop CAD area before side crop | 519.43 × 565.85px / (1440 × 992px) | 20.6% CAD / 79.4% remaining stage; 36.1% horizontal and 57.0% vertical fill |
 | Desktop lower-corner crop | Rotated card bottom minus stage height | 1012.87px minus 992px = 20.87px |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
 | Mobile copy / stage centre | Centre between equal artwork bands | 466.64px / 466.64px |
 | Tablet CAD / copy gap | Copy top minus CAD bottom | 34px, reduced from 68px |
 | Tablet copy / photo-card gap | Card top minus copy bottom | 32.99px |
 | Photo card | Existing Fibonacci tokens | 8px white frame, 34px corners, 13px / 34px shadow |
+| CAD silhouette shadow | Match both photo-card shadow layers | 13px offset / 34px blur at 15% opacity, then 8px offset / 13px blur at 8% opacity |
 | Provider control height | Existing approved compact control | 44px |
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the opposing CAD tilt and leftward clearance adjustment. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check confirmed matched heights there too: 363.609px for each artwork. The rotated CAD clears the headline at both desktop sizes. Both intentionally crop the lower photo corner by approximately 21px and have no document overflow. Portrait positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. Earlier control, enlarged-text and console checks remain separate evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the CAD enlargement and shadow adjustment. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were opened and visually reviewed. A further 1024 × 768 desktop check confirmed CAD height 418.609px versus the photo's 363.609px. The rotated CAD and shadow clear the headline at both desktop sizes. Both intentionally crop the lower photo corner by approximately 21px and have no document overflow. Portrait artwork positions, sizes and layout gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. Earlier control, enlarged-text and console checks remain separate evidence.
 
 The current hero loads about 346 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the newly supplied 1280 × 1186 photograph converted to WebP. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. Previous photo assets are retained but no longer loaded by the hero.
 
 CAD provenance: reconstructed the documented source export and matched both the alpha channel and every visible RGB pixel against the current WebP. The capture report identifies `wardrobe_full.step`. This is a static Fusion screenshot, not a live CAD model or an AI-generated image. Receipt: `middle-scale-original-cad/cad-source-verification.json` in the Codex artifact directory.
 
-Validation: the fresh showcase build and diff whitespace check passed after the opposing CAD tilt. All 89 existing viewer tests and the standard viewer build passed for the initial implementation; this follow-up changes only hero styling and this record. Existing large model-chunk build advisories remain outside this hero change. Temporary enlarged-text review markup was removed. Source files remain individually below 150 lines, and hero-specific styling is isolated from story and shared controls.
+Validation: the fresh showcase build and diff whitespace check passed after the CAD enlargement and shadow adjustment. All 89 existing viewer tests and the standard viewer build passed for the initial implementation; this follow-up changes only hero styling and this record. Existing large model-chunk build advisories remain outside this hero change. Temporary enlarged-text review markup was removed. Source files remain individually below 150 lines, and hero-specific styling is isolated from story and shared controls.
 
 ## Audit log
 
@@ -93,3 +94,5 @@ Validation: the fresh showcase build and diff whitespace check passed after the 
 25. 2026-12-01: Verified equal artwork heights at desktop and narrower desktop sizes, the approximately 21px lower-corner crop and no document overflow. Visually reviewed all three saved captures and passed the showcase build. Current evidence is in the Codex `hero-site-2026-12-01/matched-diagonal` artifact directory.
 26. 2026-12-01: User approved the proposed 13-degree counterclockwise tilt to counterbalance the photo's clockwise lean. Applied a rigid rotation to the authentic CAD cutout, preserving its proportions and existing matched height. Portrait positioning remains unchanged.
 27. 2026-12-01: Desktop review caught the tilted CAD edge touching the headline. Moved its anchor left by the existing 21px spacing token without changing scale or proportions. Reviewed fresh desktop, narrower desktop, tablet and phone captures, confirmed no document overflow, and passed the showcase build and whitespace check. Current evidence is in the Codex `hero-site-2026-12-01/opposing-cad-tilt` artifact directory.
+28. 2026-12-01: User requested a slightly larger CAD and more shadow to lift it like the photo card, retaining the approved 13-degree tilt and arc. Added the existing 55px token to desktop CAD height (10.8% at 1440px), moved its anchor up 34px and left 55px to retain text clearance, and matched the card's two shadow layers along the authentic silhouette. Portrait artwork sizes and positions remain unchanged.
+29. 2026-12-01: Reviewed desktop, narrower desktop, tablet and phone framing and opened all three final captures. Confirmed no document overflow, preserved tilt and photograph, and visible separation from the headline. Showcase build and whitespace check passed. Captures and measurements are in the Codex `hero-site-2026-12-01/larger-cad-shadow` artifact directory.

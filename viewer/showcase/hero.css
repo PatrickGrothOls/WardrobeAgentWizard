@@ -7,8 +7,8 @@
 .hero { --hero-photo-width:38.2vw; --hero-art-height:calc((var(--hero-photo-width) - 2 * var(--xs)) * .9265625 + 2 * var(--xs)); position:relative; isolation:isolate; overflow:clip; min-height:min(100svh,62rem); background:radial-gradient(ellipse at 50% 50%,#fff8ef,#fcf0e3); }
 .hero-art { position:absolute; z-index:-1; pointer-events:none; user-select:none; }
 .hero-art img { height:100%; width:auto; max-width:none; }
-.hero-cad { height:var(--hero-art-height); max-height:89%; left:calc(-1 * var(--xl)); top:var(--xxl); transform:rotate(-13deg); }
-.hero-cad img { filter:drop-shadow(0 .8125rem .8125rem #34271b18); }
+.hero-cad { height:calc(var(--hero-art-height) + var(--xl)); max-height:89%; left:calc(-2 * var(--xl)); top:var(--xl); transform:rotate(-13deg); }
+.hero-cad img { filter:drop-shadow(0 var(--sm) var(--lg) #34271b26) drop-shadow(0 var(--xs) var(--sm) #34271b14); }
 .hero-finished { width:var(--hero-photo-width); right:calc(-1 * var(--xl)); bottom:calc(var(--hero-art-height) * .16 - var(--md)); transform:rotate(21deg); }
 .hero-finished img { width:100%; height:auto; border:var(--xs) solid #fffdfa; border-radius:var(--lg); background:#fffdfa; box-shadow:0 var(--sm) var(--lg) #34271b26,0 var(--xs) var(--sm) #34271b14; }
 .hero-copy { position:relative; width:min(58%,58rem); margin-inline:auto; padding:clamp(12rem,30svh,20rem) 0 var(--xxl); text-align:center; }
