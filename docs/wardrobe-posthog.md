@@ -16,12 +16,11 @@ The version-only Google Form and GitHub bug reporting remain separate.
 - [x] Build and review the focused diff, then commit the implementation.
 - [x] Connect Patrick's PostHog account and choose the project.
 - [x] Enable cookieless ingestion, add the public project token and create private reporting.
-- [ ] Publish and verify real events in the private dashboard.
+- [x] Publish and verify real events in the private dashboard.
 
 ## Current state
 
-The signed-in EU project is configured and the private dashboard is created.
-Publication and live receipt remain. Browser administration was used because
+The EU project and private dashboard are live. Browser administration was used because
 the account is not connected through the plugin.
 The new branch starts from hero commit `1e35ebce`; refreshed `origin/main` is an
 ancestor, so the approved layout is preserved. The official SDK is pinned to
@@ -113,6 +112,18 @@ share the free project. Do not interpret clicks as installed or active skills.
 - Dashboard: <https://eu.posthog.com/project/377779/dashboard/1169760>.
 - Saved insight `BWvGJID7` shows the last 30 days, filtered by hostname and path.
 - Empty results are expected until deployment; sample rows are not real traffic.
+
+## Live acceptance
+
+- Published Pages commit `dc930c2`; GitHub reports the build as complete.
+- Confirmed page-view, copy and ChatGPT-launch receipt from the public site.
+  The private dashboard now displays real daily results, not sample rows.
+- These were owner verification actions, not evidence of customer adoption.
+- The initial missing-user-agent warning was confirmed. Later events ingested
+  after retaining the required field. The labelled API check is excluded from
+  website reporting because it has no page pathname.
+- Private counts and event identifiers are intentionally absent from this public log.
+- Source is saved on `codex/wardrobe-posthog`; no source branch was merged.
 
 Sources: [SDK](https://posthog.com/docs/libraries/js),
 [configuration](https://posthog.com/docs/libraries/js/config),
