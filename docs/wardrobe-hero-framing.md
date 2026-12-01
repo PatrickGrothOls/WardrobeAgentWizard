@@ -16,14 +16,14 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-The desktop photo card is larger at 48.6vw and tilts 21 degrees, with the right-edge crop retained. The CAD capture is approximately 27% taller, shifted further left and projected so its right side comes toward the viewer. This uses CSS perspective on the authentic image. Rounded corners, shadow and text framing remain. Portrait tablet and phone layouts are unchanged. Final layouts were visually reviewed at 1440px, 1024px, 820px and 390px widths, with no document overflow. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
+The desktop photo card is smaller and moved inward so all four wardrobe sections are visible, retaining its 21-degree tilt and cropped upper corner. More of the CAD capture is visible on the left, with its perspective retained. Desktop copy is centred between the subjects, and narrower desktop controls use tighter spacing while keeping 44px height. Portrait tablet and phone layouts are unchanged. Final layouts were visually reviewed at 1440px, 1024px, 820px and 390px widths, with no document overflow. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Enlarge the desktop photo card again and increase its tilt to 21 degrees.
-- [x] Enlarge and shift the CAD image left, with its right side projected toward the viewer.
+- [x] Reduce and reposition the desktop photo to reveal the whole wardrobe.
+- [x] Bring more of the CAD capture into view while retaining perspective.
 - [x] Inspect and capture desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused size and perspective adjustment.
+- [x] Rebuild and commit the focused visibility adjustment.
 
 ## Approved direction and proportions
 
@@ -31,21 +31,22 @@ The user selected concept 4, then approved substituting CAD and the finished roo
 
 ## Proportions and rendered review
 
-The selected composition, rather than a generic content/whitespace target, determines the primary ratio. The desktop copy is 58% of the viewport and shifts 89px left. Both artwork scales increase approximately 1.272 times relative to the preceding version; the card's initial 38.2vw becomes 48.6vw, while the CAD's 44.86vw becomes 57.06vw. The card uses 21-degree rotation and the CAD uses -21-degree Y rotation with 89rem perspective. Mobile and tablet portrait retain their existing diagonal composition.
+The selected composition, rather than a generic content/whitespace target, determines the primary ratio. The desktop copy is centred in 58% of the viewport. The photo uses the 34vw Fibonacci subdivision and only its empty upper corner extends beyond the viewport. The CAD capture uses 48.6vw height with its left offset reduced to the existing 89px plus 34px tokens, revealing more of its assembly. Photo rotation stays 21 degrees; CAD Y rotation stays -21 degrees with 89rem perspective. Mobile and tablet portrait retain their existing diagonal composition.
 
 | Relationship | Derivation | Rendered value |
 | --- | --- | --- |
 | Desktop copy / viewport | 58% of 1440px | 835.2px / 1440px |
 | Tablet copy / viewport | 820px minus 2 × 89px | 642px / 820px |
 | Mobile copy / viewport | 390px minus 2 × 21px | 348px / 390px |
-| Desktop heading | 5.5% of viewport width | 79.2px, two equal lines |
-| Desktop photo-card margins | Centre the card rotated 21 degrees in the 992px stage | 67.37px above and below |
-| Desktop photo-card width | 38.2vw × 1.272, rounded to 48.6vw | 699.84px at 1440px |
-| Desktop card / stage area before viewport crop | 699.84 × 649.61px / (1440 × 992px) | 31.8% card / 68.2% remaining stage; 48.6% horizontal and 65.5% vertical fill before rotation |
-| Desktop rotated edge crop | Card right minus viewport width | 1766.14px minus 1440px = 326.14px beyond the viewport |
-| Desktop copy centre | 720px minus the existing 89px token | 631px |
-| Desktop CAD scale | 44.86vw × 1.272, rounded to 57.06vw | 821.66px tall before perspective, with an 89% stage-height cap |
-| Desktop CAD projected margins | Centre the 907.82px projected image in the 992px stage | 42.09px above and below |
+| Desktop heading | 4.5% of viewport width | 64.8px, two equal lines |
+| Desktop photo-card margins | Centre the card rotated 21 degrees in the 992px stage | 195.97px above and below |
+| Desktop photo-card width | Fibonacci 34vw subdivision | 489.59px at 1440px |
+| Desktop card / stage area before corner crop | 489.59 × 454.81px / (1440 × 992px) | 15.6% card / 84.4% remaining stage; 34% horizontal and 45.8% vertical fill before rotation |
+| Desktop rotated corner crop | Card right minus viewport width | 1539.24px minus 1440px = 99.24px beyond the viewport, above the wardrobe's right end |
+| Desktop copy centre | Half of the viewport | 720px |
+| Desktop CAD scale | 48.6vw with an 89% stage-height cap | 699.84px tall before perspective |
+| Desktop CAD projected margins | Centre the 761.38px projected image in the 992px stage | 115.31px above and below |
+| Desktop visible CAD reach | New right edge minus preceding right edge | 524.46px versus 398.60px, showing 125.86px more |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
 | Mobile copy / stage centre | Centre between equal artwork bands | 466.64px / 466.64px |
 | Tablet CAD / copy gap | Copy top minus CAD bottom | 34px, reduced from 68px |
@@ -55,7 +56,7 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the artwork scaling and perspective change. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check verified text clearance and intentional edge cropping. There is no document overflow at these widths. Portrait positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier 320px prompt/control check, 200% root-text check and console check remain separate evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the visibility adjustment. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check verified control clearance after tightening pill spacing. All four finished wardrobe sections are visible and there is no document overflow at these widths. Portrait positions and gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier 320px prompt/control check, 200% root-text check and console check remain separate evidence.
 
 The current hero loads about 346 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the newly supplied 1280 × 1186 photograph converted to WebP. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. Previous photo assets are retained but no longer loaded by the hero.
 
@@ -82,3 +83,5 @@ Validation: the fresh showcase build and diff whitespace check passed after the 
 17. 2026-12-01: Reviewed fresh desktop, tablet and phone captures and passed the showcase build. Verified desktop card/headline separation, intentional viewport clipping and zero document overflow. Evidence is in the Codex `hero-site-2026-12-01/stronger-tilt` artifact directory.
 18. 2026-12-01: User requested more photo tilt and scale plus a larger CAD model with its right end coming outward and a further leftward position. Increased both desktop artwork scales by approximately 1.272, used 21-degree photo rotation, and applied CSS perspective with negative Y rotation to the authentic CAD image. This is a perspective treatment of the existing capture, not newly rendered model geometry. Portrait framing remains unchanged.
 19. 2026-12-01: Reviewed final desktop, tablet and phone captures and a smaller desktop layout. Both illustrations clear the text and provider controls; document width remains within the viewport. The showcase build passed. Current captures and measurements are in the Codex `hero-site-2026-12-01/larger-artwork-depth` artifact directory.
+20. 2026-12-01: User requested a smaller photo with the complete wardrobe visible and more CAD. Reduced the photo to 34vw and moved it inward while retaining the tilted corner crop. Reduced CAD scale slightly and moved its capture substantially inward. Re-centred the desktop copy and adjusted its display scale to preserve clearance between both subjects. Portrait styling remains unchanged.
+21. 2026-12-01: Final desktop review shows the complete four-bay wardrobe and additional CAD bays. Tightened button padding and type only between 1024px and 1200px to avoid the artwork at narrower desktop sizes, preserving 44px height. Reviewed all three saved captures and the smaller desktop, then passed the showcase build. Evidence is in the Codex `hero-site-2026-12-01/full-wardrobe-more-cad` artifact directory.
