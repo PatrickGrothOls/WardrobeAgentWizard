@@ -344,7 +344,7 @@ SOFTWARE.
 ---
 
 Some files in this codebase contain code from facebook/metro by Meta Platforms, Inc. and affiliates.
-In such cases it is explicitly stated in the file header. This license only applies to the relevant code in such cases.
+In such cases it is explicitly stated in the file header. This license only applies to the relevant code in such cases. 
 
 MIT License
 
@@ -371,7 +371,7 @@ SOFTWARE.
 ---
 
 Some files in this codebase contain code from expo/expo by 650 Industries, Inc. (aka Expo).
-In such cases it is explicitly stated in the file header. This license only applies to the relevant code in such cases.
+In such cases it is explicitly stated in the file header. This license only applies to the relevant code in such cases. 
 
 The MIT License (MIT)
 
