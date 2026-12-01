@@ -16,14 +16,14 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-The user's latest tighter photo now shows all four wardrobe sections inside the tilted card. Desktop, tablet and phone layouts have been visually reviewed, with no document overflow at 1440px, 820px, 390px or 320px widths. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
+The desktop photo card is now 27.2% wider, with 34px rounded corners and the existing tilt and shadow. Desktop text and CAD framing move left to make room. All four wardrobe sections remain visible. Desktop, tablet and phone layouts have been visually reviewed, with no document overflow at 1440px, 1024px, 820px or 390px widths. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Import the user's newly supplied tighter photo without further cropping.
-- [x] Bring the complete photo card into view, preserving the tilt, shadow and responsive diagonal composition.
+- [x] Enlarge the desktop photo card and give it clearly rounded corners.
+- [x] Rebalance the desktop copy to keep the larger card clear of the headline.
 - [x] Inspect and capture the revised desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused photo and framing adjustment.
+- [x] Rebuild and commit the focused sizing and corner adjustment.
 
 ## Approved direction and proportions
 
@@ -31,7 +31,7 @@ The user selected concept 4, then approved substituting CAD and the finished roo
 
 ## Proportions and rendered review
 
-The selected composition, rather than a generic content/whitespace target, determines the primary ratio. The desktop copy is 58% of the viewport, centred. Image scale follows the reference width instead of viewport height, avoiding caption overlap on taller screens. Mobile and tablet portrait use equal artwork bands around the copy, with CAD at top left and the finished wardrobe at bottom right.
+The selected composition, rather than a generic content/whitespace target, determines the primary ratio. The desktop copy is 58% of the viewport and shifts 89px left to make room for the enlarged result. The card width increases by the existing 1.272 proportion, approximately 1.618 times its previous area. Image scale follows viewport width. Mobile and tablet portrait retain equal artwork bands around centred copy, with CAD at top left and the finished wardrobe at bottom right.
 
 | Relationship | Derivation | Rendered value |
 | --- | --- | --- |
@@ -39,19 +39,21 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Tablet copy / viewport | 820px minus 2 × 89px | 642px / 820px |
 | Mobile copy / viewport | 390px minus 2 × 21px | 348px / 390px |
 | Desktop heading | 5.5% of viewport width | 79.2px, two equal lines |
-| Desktop visible photo-card margins | Centre the complete rotated card in the 992px stage | 307.94px above and below |
-| Desktop photo-card width | One quarter of the viewport, before rotation | 360px at 1440px |
+| Desktop visible photo-card margins | Centre the rotated card in the 992px stage | 256.95px above and below |
+| Desktop photo-card width | 25vw × 1.272 | 457.91px at 1440px, or 31.8% horizontal fill |
+| Desktop card / stage area | Approximately 457.91 × 425.5px / (1440 × 992px) | 13.6% card / 86.4% remaining stage; 42.9% vertical fill before rotation |
+| Desktop copy centre | 720px minus the existing 89px token | 631px |
 | Desktop CAD margins | Centre the 645.98px image in the 992px stage | 173.01px above and below |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
 | Mobile copy / stage centre | Centre between equal artwork bands | 466.64px / 466.64px |
 | Tablet CAD / copy gap | Copy top minus CAD bottom | 34px, reduced from 68px |
 | Tablet copy / photo-card gap | Card top minus copy bottom | 32.99px |
-| Photo card | Existing Fibonacci tokens | 8px white frame, 13px corners, 13px / 34px shadow |
+| Photo card | Existing Fibonacci tokens | 8px white frame, 34px corners, 13px / 34px shadow |
 | Provider control height | Existing approved compact control | 44px |
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the source and framing change. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. All four wardrobe bays are visible; there is no document overflow at these widths or at 320px. The additional 320px check confirmed both provider links still contain the complete starter prompt and both controls remain 44px tall. The card stays clear of the copy by about 33px on tablet and 26px on mobile. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier implementation's 200% root-text and console checks remain separate evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the sizing and corner change. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were visually reviewed. A further 1024 × 768 desktop check verified the adjusted CAD framing. All four wardrobe bays are visible, and there is no document overflow at these widths. The card stays clear of the copy by about 33px on tablet and 26px on mobile. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier 320px prompt/control check, 200% root-text check and console check remain separate evidence.
 
 The current hero loads about 346 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the newly supplied 1280 × 1186 photograph converted to WebP. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. Previous photo assets are retained but no longer loaded by the hero.
 
@@ -70,3 +72,5 @@ Validation: the fresh showcase build and diff whitespace check passed after the 
 9. 2026-12-01: Reviewed the card on all three screen sizes, confirmed prompt bindings and overflow checks, measured the tighter tablet gaps, and passed the final showcase build. Current capture and measurement receipts are in the Codex `hero-site-2026-12-01/photo-card` artifact directory.
 10. 2026-12-01: User supplied a tighter wardrobe photograph and requested more of the finished result. Imported it without additional cropping and changed desktop/mobile card sizing to keep the photograph inside the viewport. The tablet inward placement, white frame, soft shadow and seven-degree tilt are retained.
 11. 2026-12-01: Visually reviewed desktop, tablet, mobile and narrow-phone framing; all four wardrobe bays remain visible. Confirmed document width and unchanged prompt bindings, passed the showcase build and diff check, and saved final captures and measurements in the Codex `hero-site-2026-12-01/full-wardrobe` artifact directory.
+12. 2026-12-01: User requested a larger desktop card and rounded corners. Increased its width by the existing 1.272 proportion, from 25vw to 31.8vw, and used the 34px corner token. Shifted desktop copy left by the existing 89px token and constrained the supporting line to clear the enlarged card while preserving headline size. A 1024px review exposed a collision with the CAD silhouette, so that artwork receives the same leftward offset. Portrait copy and artwork positioning stay unchanged.
+13. 2026-12-01: Reviewed final captures at 1440px, 1024px, 820px and 390px widths. All four wardrobe bays remain readable; the desktop text clears both illustrations. Showcase build and whitespace check passed. Captures and measurement receipts are in the Codex `hero-site-2026-12-01/larger-rounded-card` artifact directory.
