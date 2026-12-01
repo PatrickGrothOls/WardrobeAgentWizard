@@ -1,0 +1,47 @@
+/* Scope: Editorial hero captions, rust icons and their decorative image connectors. */
+.hero { --hero-cad-note-top:min(calc(var(--hero-art-height) + 3 * var(--xxl)),calc(100% - var(--xxl) - var(--xl))); --hero-photo-note-top:calc(var(--xxl) + var(--xl)); --hero-photo-leader-top:calc(var(--hero-photo-note-top) + var(--xl) + var(--xs)); }
+.hero-annotation { position:absolute; display:flex; align-items:flex-start; gap:var(--md); width:calc(4 * var(--xxl)); font-size:1rem; line-height:1.4; letter-spacing:-.02em; }
+.hero-annotation-icon { flex:none; width:var(--xl); height:var(--xl); color:#b04a29; }
+.hero-annotation-copy { display:block; min-width:0; color:#5f554d; }
+.hero-annotation-title { display:block; color:var(--ink); font-size:calc(var(--md) * 1.272); line-height:1.2; letter-spacing:-.035em; margin-bottom:var(--xs); }
+.hero-annotation-copy strong { font-weight:700; }
+.hero-skill-name { display:inline-block; max-width:100%; overflow-wrap:anywhere; vertical-align:top; }
+.hero-annotation-copy > span > strong { white-space:nowrap; }
+.hero-annotation-cad { left:calc(var(--xxl) + var(--lg)); top:var(--hero-cad-note-top); }
+.hero-annotation-finished { right:var(--xxl); top:var(--hero-photo-note-top); width:calc(4 * var(--xxl) + var(--xl)); }
+.hero-connector { position:absolute; width:var(--xxl); pointer-events:none; color:#a3917c; }
+.hero-connector svg { display:block; width:100%; height:100%; overflow:visible; }
+.hero-connector path { fill:none; stroke:currentColor; stroke-width:1.25; vector-effect:non-scaling-stroke; }
+.hero-connector::after { content:""; position:absolute; right:var(--xs); width:var(--xs); height:var(--xs); border-radius:50%; background:currentColor; box-shadow:0 0 0 1.5px #fff8ef; }
+.hero-connector-cad { left:calc(var(--xxl) + var(--xl)); top:calc(var(--hero-art-height) + var(--xxl) - var(--sm)); height:calc(var(--hero-cad-note-top) - var(--hero-art-height) - var(--xxl)); }
+.hero-connector-cad::after { top:0; right:calc(var(--xs) / 2); }
+/* The photo endpoint is one third along its top edge, transformed by the approved 21-degree rotation. */
+.hero-connector-finished { top:var(--hero-photo-leader-top); right:calc(var(--hero-photo-width) * .655596 - var(--hero-art-height) * .179184 - var(--xl) - var(--xs)); height:calc(100% + var(--md) + var(--xs) / 2 - var(--hero-art-height) * 1.12679 - var(--hero-photo-width) * .059728 - var(--hero-photo-leader-top)); }
+.hero-connector-finished::after { bottom:0; right:calc(var(--xs) / 2); }
+@media (min-width:64rem) and (max-width:75rem) {
+  .hero-annotation { gap:var(--sm); }
+  .hero-annotation-title { font-size:var(--md); }
+  .hero-annotation-finished { right:var(--xl); width:calc(4 * var(--xxl)); }
+}
+@media (min-width:64rem) and (max-height:50rem) {
+  .hero-connector { display:none; }
+  .hero-annotation-finished { left:50%; right:auto; top:var(--xxl); }
+}
+@media (max-width:63.999rem) and (orientation:portrait), (max-width:47.999rem) {
+  .hero-connector { display:none; }
+  .hero-annotation-cad { left:calc(50% + var(--sm)); right:var(--xl); top:calc(var(--xl) + 2 * var(--xxl)); width:auto; }
+  .hero-annotation-finished { left:var(--xl); right:auto; top:calc(100% - var(--xl) - var(--hero-art-height)); width:calc(3 * var(--xxl)); gap:var(--sm); }
+  .hero-annotation-finished .hero-annotation-title { font-size:var(--md); }
+}
+@media (max-width:47.999rem) {
+  .hero-annotation { gap:var(--sm); }
+  .hero-annotation-icon { width:var(--lg); height:var(--lg); }
+  .hero-annotation-title { font-size:var(--md); }
+  .hero-annotation-cad { display:block; top:calc(var(--xl) + var(--lg)); right:var(--md); font-size:var(--sm); }
+  .hero-annotation-cad .hero-annotation-icon { margin-bottom:var(--sm); }
+  .hero-finished { position:relative; grid-row:3; align-self:start; justify-self:end; margin-top:var(--md); bottom:auto; }
+  .hero-annotation-finished { position:relative; grid-row:4; inset:auto; width:calc(100% - 2 * var(--md)); margin:0 auto var(--lg); }
+}
+@media (max-width:23.999rem) {
+  .hero-annotation-cad { left:calc(50% + var(--lg)); }
+}

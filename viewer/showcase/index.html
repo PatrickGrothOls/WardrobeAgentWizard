@@ -9,7 +9,7 @@
   <meta property="og:description" content="From an awkward nook to a real wardrobe. Start your own project inside your AI agent.">
   <meta property="og:image" content="https://patrickgrothols.github.io/WardrobeAgentWizard/wardrobe-room-photo.webp">
   <title>WardrobeAgentWizard | Made for the room. NOT for the masses.</title>
-  <link rel="stylesheet" href="./editorial-theme.css"><link rel="stylesheet" href="./landing.css"><link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./editorial-theme.css"><link rel="stylesheet" href="./landing.css"><link rel="stylesheet" href="./hero.css"><link rel="stylesheet" href="./hero-annotations.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -19,8 +19,18 @@
   </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero-art hero-cad"><img src="./media/hero/wardrobe-cad.webp" width="470" height="512" alt="The actual CAD assembly of the four cabinets following the room's sloping ceiling."></figure>
-      <figure class="hero-art hero-finished"><img src="./media/hero/wardrobe-finished-tight.webp" width="1280" height="1186" fetchpriority="high" alt="My daughter's real finished wardrobe, filled with toys, games and clothes beneath the sloping ceiling."></figure>
+      <figure class="hero-art hero-cad" aria-describedby="hero-cad-caption"><img src="./media/hero/wardrobe-cad.webp" width="470" height="512" alt="The actual CAD assembly of the four cabinets following the room's sloping ceiling."></figure>
+      <figure class="hero-art hero-finished" aria-describedby="hero-finished-caption"><img src="./media/hero/wardrobe-finished-tight.webp" width="1280" height="1186" fetchpriority="high" alt="My daughter's real finished wardrobe, filled with toys, games and clothes beneath the sloping ceiling."></figure>
+      <p class="hero-annotation hero-annotation-cad" id="hero-cad-caption">
+        <svg class="hero-annotation-icon" viewBox="0 0 55 55" aria-hidden="true" focusable="false"><path fill="#b75d40" d="M3 14 27.5 1 52 14 27.5 28Z"/><path fill="currentColor" d="M3 14 27.5 28V54L3 40Z"/><path fill="#98432c" d="M27.5 28 52 14V40L27.5 54Z"/><path fill="#fff8ef" d="M33 31 46 24V39L33 46Z"/><path fill="none" stroke="#fff8ef" stroke-width="1" d="m3 14 24.5 14L52 14M27.5 28v26"/></svg>
+        <span class="hero-annotation-copy"><strong class="hero-annotation-title">Created by AI</strong> <span>with the <span class="hero-skill-name">Wardrobe<wbr>Agent<wbr>Wizard</span> skill</span></span>
+      </p>
+      <div class="hero-connector hero-connector-cad" aria-hidden="true"><svg viewBox="0 0 89 178" preserveAspectRatio="none" focusable="false"><path d="M81 4v96q0 23-23 23H31q-23 0-23 23v32"/></svg></div>
+      <p class="hero-annotation hero-annotation-finished" id="hero-finished-caption">
+        <svg class="hero-annotation-icon" viewBox="0 0 55 55" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 53V17A15 15 0 0 1 18 2h34v12H19a4 4 0 0 0-4 4v35Z"/></svg>
+        <span class="hero-annotation-copy"><strong class="hero-annotation-title">Cut on a CNC.</strong> <span>Assembled with <strong>one Allen key.</strong></span></span>
+      </p>
+      <div class="hero-connector hero-connector-finished" aria-hidden="true"><svg viewBox="0 0 89 178" preserveAspectRatio="none" focusable="false"><path d="M8 0v8q0 13 13 13h26q34 0 34 34v119"/></svg></div>
       <div class="hero-copy"><h1 id="hero-title"><span class="hero-headline-line">Made for the room</span><span class="hero-headline-line"><span class="headline-emphasis">NOT</span> for the masses</span></h1>
         <p class="hero-description">Turn your AI into a custom wardrobe designer.</p>
         <div class="actions provider-actions" aria-label="Choose your AI">

@@ -16,17 +16,17 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-Desktop now reads diagonally from the raised CAD at top left to the photo at bottom right. The CAD leans 13 degrees counterclockwise against the photo's 21-degree clockwise tilt, with a larger silhouette and a softer layered shadow. Its desktop height is 55px greater than the photo card, a 10.8% increase at 1440px. The photo's lower corner crosses the viewport edge. The verified original Fusion screenshot keeps its correct proportions and clears the headline. Desktop copy remains centred; portrait artwork sizes and positions are unchanged and receive the same deeper shadow. Final desktop, tablet and phone captures were reviewed, including a narrower desktop check. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Publication is a separate step.
+The selected bold-symbol annotations now complete the approved image arc. The CAD caption reads “Created by AI with the WardrobeAgentWizard skill”; the real result reads “Cut on a CNC. Assembled with one Allen key.” Rust cube and Allen-key symbols and rounded hairline leaders match concept 03. The authentic imagery, desktop 13-degree CAD tilt, 21-degree photo tilt and central controls remain. Portrait captions sit beside their images on tablet and above/below them on phone; the phone photo keeps its prior position while the caption extends the hero below it. Short desktop windows move the result note above the headline and omit decorative leaders; wide short windows also move the photo 21px right to clear the headline and controls. Final desktop, tablet and phone captures and four supplementary sizes were reviewed. The showcase build passed. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Enlarge the desktop CAD slightly and give it the photo card's layered shadow while preserving the approved tilt.
-- [x] Inspect and capture desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused size and shadow adjustment.
+- [x] Implement the selected bold-symbol annotations and revised skill attribution.
+- [x] Inspect and capture desktop, tablet and mobile layouts, including short and narrow desktop sizes.
+- [x] Rebuild and commit the focused annotation change.
 
 ## Approved direction and proportions
 
-The user selected concept 4, then approved substituting CAD and the finished room as edge imagery. The central heading retains two equally sized lines; only NOT is accented. The visible framing is the dominant relationship: the copy occupies approximately 58% of the desktop stage width while imagery frames it from both sides. Existing Fibonacci spacing tokens and compact 44px provider controls are retained. The photograph remains authentic; the latest requested desktop edge crop is applied by the viewport rather than by editing the image.
+The user selected concept 4 for the overall hero, then approved substituting CAD and the finished room as edge imagery. For annotations the user selected the later concept 03, bold rust symbols and rounded leaders, with explicit revised skill attribution. The central heading retains two equally sized lines; only NOT is accented. The visible framing is the dominant relationship: the copy occupies approximately 58% of the desktop stage width while imagery frames it from both sides. Existing Fibonacci spacing tokens and compact 44px provider controls are retained. The photograph remains authentic; the latest requested desktop edge crop is applied by the viewport rather than by editing the image.
 
 ## Proportions and rendered review
 
@@ -48,7 +48,7 @@ The dominant relationship is CAD scale versus the finished result along a top-le
 | Desktop CAD area before side crop | 519.43 × 565.85px / (1440 × 992px) | 20.6% CAD / 79.4% remaining stage; 36.1% horizontal and 57.0% vertical fill |
 | Desktop lower-corner crop | Rotated card bottom minus stage height | 1012.87px minus 992px = 20.87px |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
-| Mobile copy / stage centre | Centre between equal artwork bands | 466.64px / 466.64px |
+| Mobile copy / extended hero centre | Preserve original copy position; append natural-flow photo caption | 466.64px / 511.44px |
 | Tablet CAD / copy gap | Copy top minus CAD bottom | 34px, reduced from 68px |
 | Tablet copy / photo-card gap | Card top minus copy bottom | 32.99px |
 | Photo card | Existing Fibonacci tokens | 8px white frame, 34px corners, 13px / 34px shadow |
@@ -56,14 +56,20 @@ The dominant relationship is CAD scale versus the finished result along a top-le
 | Provider control height | Existing approved compact control | 44px |
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
+| Desktop annotation title / hero title | 21px × 1.272 / 64.8px | 26.712px / 64.8px = 0.412:1 |
+| Annotation icon / note spacing | Existing Fibonacci tokens | 55px icons and 21px gap; 34px icons on phone |
+| Desktop caption bounds / stage | (356px + 411px) × 62.445px / (1440px × 992px) | 3.4% caption footprints / 96.6% remaining stage, excluding leaders; annotation widths 24.7% and 28.5%, height 6.3% |
+| Desktop CAD caption placement | 89px + 34px left, photo-height base + 3 × 89px top | x123px / y777.85px |
+| Desktop result caption placement | 89px right and 89px + 55px top | x940px / y144px |
+| Phone caption flow | 55.59px natural caption height + 34px bottom margin | Hero extends from 933.29px to 1022.88px; photo top remains 594.80px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the CAD enlargement and shadow adjustment. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 934) captures were opened and visually reviewed. A further 1024 × 768 desktop check confirmed CAD height 418.609px versus the photo's 363.609px. The rotated CAD and shadow clear the headline at both desktop sizes. Both intentionally crop the lower photo corner by approximately 21px and have no document overflow. Portrait artwork positions, sizes and layout gaps are unchanged. This is browser emulation, not physical-device or provider-app handoff acceptance. Earlier control, enlarged-text and console checks remain separate evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport checks were completed after the annotations and wrapping refinements. Saved desktop and full-hero tablet (820 × 1262) and mobile (390 × 1023) captures were opened and visually reviewed. Supplementary 1024 × 768, 1440 × 768, landscape tablet 1180 × 820 and narrow phone 320 × 740 checks confirmed readable notes and no document overflow. A short-window note/photo overlap was corrected; the 320px caption was moved clear of the model, with optional breaks at Wardrobe / Agent / Wizard rather than a stray final letter. The assembly phrase stays together. The standard desktop and portrait artwork retain their approved positions and scale. Both provider URLs still contain their starter prompt and controls remain 44px tall. This is browser emulation, not physical-device or provider-app handoff acceptance. Earlier enlarged-text and console checks remain separate evidence.
 
 The current hero loads about 346 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the newly supplied 1280 × 1186 photograph converted to WebP. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. Previous photo assets are retained but no longer loaded by the hero.
 
 CAD provenance: reconstructed the documented source export and matched both the alpha channel and every visible RGB pixel against the current WebP. The capture report identifies `wardrobe_full.step`. This is a static Fusion screenshot, not a live CAD model or an AI-generated image. Receipt: `middle-scale-original-cad/cad-source-verification.json` in the Codex artifact directory.
 
-Validation: the fresh showcase build and diff whitespace check passed after the CAD enlargement and shadow adjustment. All 89 existing viewer tests and the standard viewer build passed for the initial implementation; this follow-up changes only hero styling and this record. Existing large model-chunk build advisories remain outside this hero change. Temporary enlarged-text review markup was removed. Source files remain individually below 150 lines, and hero-specific styling is isolated from story and shared controls.
+Validation: the fresh showcase build and diff whitespace check passed after the annotation changes. All 89 existing viewer tests and the standard viewer build passed for the initial implementation; this follow-up adds semantic captions and decorative SVGs to the hero, scoped annotation styling and this record. No JavaScript or provider-launch behavior changed. Existing large model-chunk build advisories remain outside this hero change. Source files remain individually below 150 lines: index 79, hero layout 54 and annotation styles 47. Annotation layout is isolated from story content and shared controls.
 
 ## Audit log
 
@@ -96,3 +102,5 @@ Validation: the fresh showcase build and diff whitespace check passed after the 
 27. 2026-12-01: Desktop review caught the tilted CAD edge touching the headline. Moved its anchor left by the existing 21px spacing token without changing scale or proportions. Reviewed fresh desktop, narrower desktop, tablet and phone captures, confirmed no document overflow, and passed the showcase build and whitespace check. Current evidence is in the Codex `hero-site-2026-12-01/opposing-cad-tilt` artifact directory.
 28. 2026-12-01: User requested a slightly larger CAD and more shadow to lift it like the photo card, retaining the approved 13-degree tilt and arc. Added the existing 55px token to desktop CAD height (10.8% at 1440px), moved its anchor up 34px and left 55px to retain text clearance, and matched the card's two shadow layers along the authentic silhouette. Portrait artwork sizes and positions remain unchanged.
 29. 2026-12-01: Reviewed desktop, narrower desktop, tablet and phone framing and opened all three final captures. Confirmed no document overflow, preserved tilt and photograph, and visible separation from the headline. Showcase build and whitespace check passed. Captures and measurements are in the Codex `hero-site-2026-12-01/larger-cad-shadow` artifact directory.
+30. 2026-12-01: User selected annotation concept 03, the bold rust symbols with rounded leaders, and specified “Created by AI with the WardrobeAgentWizard skill”. Added live text, decorative cube and Allen-key SVGs, and a focused annotation stylesheet. The finished-result caption retains “Cut on a CNC. Assembled with one Allen key.” The image arc and genuine assets are retained. Portrait notes sit beside their images where space allows; the phone result caption follows its photo in natural layout.
+31. 2026-12-01: Visual review caught a short-window result-caption overlap and narrow-phone brand wrapping into the CAD. Repositioned the short-window caption, shifted the wide short-window photo 21px right for clearance, and used a narrower-screen caption anchor with natural brand word breaks. Kept “one Allen key” together. Reviewed all three final captures and supplementary short, narrow and landscape sizes, verified starter-prompt URLs and 44px controls, and passed the showcase build and whitespace check. Evidence is in the Codex `hero-site-2026-12-01/bold-annotations` artifact directory.

@@ -22,6 +22,9 @@
 @media (min-width:64rem) and (max-width:75rem) {
   .hero .provider-actions .button { padding-inline:var(--sm); font-size:.875rem; }
 }
+@media (min-width:75.001rem) and (max-height:50rem) {
+  .hero-finished { right:calc(-1 * (var(--xl) + var(--md))); }
+}
 /* Desktop bleeds through the viewport edge; portrait keeps its diagonal framing. */
 @media (max-width:63.999rem) and (orientation:portrait), (max-width:47.999rem) {
   .site-header .topbar { padding-block:var(--md); }
