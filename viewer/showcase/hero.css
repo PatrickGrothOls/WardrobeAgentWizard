@@ -9,8 +9,8 @@
 .hero-art img { height:100%; width:auto; max-width:none; }
 .hero-cad { height:44.86vw; max-height:79.7%; left:-10.8vw; top:50%; transform:translateY(-50%); }
 .hero-cad img { filter:drop-shadow(0 .8125rem .8125rem #34271b18); }
-.hero-finished { height:48.33vw; max-height:86%; left:75%; top:50%; transform:translateY(-45.984%) rotate(7deg); }
-.hero-finished img { border:var(--xs) solid #fffdfa; border-radius:var(--sm); background:#fffdfa; box-shadow:0 var(--sm) var(--lg) #34271b26,0 var(--xs) var(--sm) #34271b14; }
+.hero-finished { width:25vw; right:var(--md); top:50%; transform:translateY(-50%) rotate(7deg); }
+.hero-finished img { width:100%; height:auto; border:var(--xs) solid #fffdfa; border-radius:var(--sm); background:#fffdfa; box-shadow:0 var(--sm) var(--lg) #34271b26,0 var(--xs) var(--sm) #34271b14; }
 .hero-copy { position:relative; width:min(58%,58rem); margin-inline:auto; padding:clamp(12rem,30svh,20rem) 0 var(--xxl); text-align:center; }
 .hero h1 { font-size:clamp(2.625rem,5.5vw,5.75rem); font-weight:700; line-height:1.12; letter-spacing:-.045em; }
 .hero-headline-line { display:block; }
@@ -19,13 +19,14 @@
 .hero .actions { justify-content:center; gap:var(--sm); margin-top:var(--lg); }
 .hero .provider-actions .button { max-width:100%; padding-inline:var(--md); }
 .hero .launch-hint { margin-top:var(--sm); color:var(--muted); }
-/* Centre the visible card under the intentional side crop, retaining its seven-degree tilt. */
+/* Keep the complete photo inside its card, retaining the seven-degree tilt. */
 @media (max-width:63.999rem) and (orientation:portrait), (max-width:47.999rem) {
   .site-header .topbar { padding-block:var(--md); }
   .hero { --hero-art-height:calc(4 * var(--xxl)); --hero-art-edge:var(--xl); --hero-band-gap:var(--lg); display:grid; grid-template-rows:calc(var(--hero-art-height) + var(--hero-art-edge) + var(--hero-band-gap)) auto calc(var(--hero-art-height) + var(--hero-art-edge) + var(--hero-band-gap)); min-height:0; }
   .hero-art { height:var(--hero-art-height); max-height:none; transform:none; }
   .hero-cad { top:var(--hero-art-edge); left:calc(-1 * var(--xl)); }
-  .hero-finished { top:auto; bottom:var(--hero-art-edge); left:55%; transform:rotate(7deg); }
+  .hero-finished { width:auto; right:auto; top:auto; bottom:var(--hero-art-edge); left:55%; transform:rotate(7deg); }
+  .hero-finished img { width:auto; height:100%; }
   .hero-copy { grid-row:2; width:calc(100% - 2 * var(--xxl)); margin-block:var(--lg); padding:0; }
   .hero h1 { font-size:clamp(2.625rem,7vw,3.625rem); }
   .hero-description { font-size:var(--md); }
@@ -38,7 +39,7 @@
   .site-header .topbar { width:calc(100% - 2 * var(--md)); padding-block:var(--md); }
   .topbar .brand,.header-repository { font-size:1rem; }
   .hero { --hero-art-height:calc(3 * var(--xxl)); --hero-band-gap:var(--md); }
-  .hero-finished { left:38.2%; }
+  .hero-finished { left:auto; right:var(--md); height:min(var(--hero-art-height),calc((100vw - 2 * var(--md)) / 1.2)); }
   .hero-copy { width:calc(100% - 2 * var(--md)); margin-block:var(--md); }
   .hero h1 { font-size:clamp(1.625rem,7.2vw,3.4375rem); }
   .hero-description { margin:var(--md) auto 0; max-width:32ch; font-size:1rem; }
