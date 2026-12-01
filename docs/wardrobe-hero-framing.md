@@ -16,14 +16,14 @@ Implement the selected oversized graphic hero with the real finished wardrobe an
 
 ## Current state
 
-The first implementation is committed at `d2d04d7`; the subsequent balance adjustment is complete and verified. The desktop wardrobe has equal visible top and bottom margins. Mobile and tablet portrait use diagonal imagery with the copy at the hero's vertical midpoint. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
+The implementation, balance adjustment and photo-card refinement are complete and verified. Tablet imagery sits closer to the middle; the authentic room photo is now a softly shadowed card with the same tilt. The working preview is `http://127.0.0.1:5187/` and remains available for iteration. Existing working checkouts and unrelated furniture work are preserved. Publication is a separate step.
 
 ## Current refinement
 
-- [x] Centre the desktop CAD and the visible finished-wardrobe silhouette vertically.
-- [x] Place the CAD at top left and the finished wardrobe at bottom right on mobile and tablet portrait, keeping the copy in the middle.
+- [x] Bring the tablet CAD and finished photo closer to the middle.
+- [x] Add a slim white photo frame and soft shadow, keeping the tilt and authentic room photo.
 - [x] Inspect and capture the revised desktop, tablet and mobile layouts.
-- [x] Rebuild and commit the focused spacing adjustment.
+- [x] Rebuild and commit the focused card and spacing adjustment.
 
 ## Approved direction and proportions
 
@@ -39,19 +39,22 @@ The selected composition, rather than a generic content/whitespace target, deter
 | Tablet copy / viewport | 820px minus 2 × 89px | 642px / 820px |
 | Mobile copy / viewport | 390px minus 2 × 21px | 348px / 390px |
 | Desktop heading | 5.5% of viewport width | 79.2px, two equal lines |
-| Desktop visible photo margins | Visible alpha bounds under the side crop | 169.88px above and below |
+| Desktop visible photo-card margins | Rotated card corners under the side crop | Approximately 126.1px above and below |
 | Desktop CAD margins | Centre the 645.98px image in the 992px stage | 173.01px above and below |
 | Tablet copy / stage centre | Centre between equal artwork bands | 630.98px / 630.98px |
 | Mobile copy / stage centre | Centre between equal artwork bands | 466.64px / 466.64px |
+| Tablet CAD / copy gap | Copy top minus CAD bottom | 34px, reduced from 68px |
+| Tablet copy / photo-card gap | Card top minus copy bottom | 29.61px, reduced from 68px |
+| Photo card | Existing Fibonacci tokens | 8px white frame, 13px corners, 13px / 34px shadow |
 | Provider control height | Existing approved compact control | 44px |
 | Desktop control gap / note gap | Existing Fibonacci token | 13px / 13px |
 | Mobile control gap | Existing Fibonacci token | 8px |
 
-Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport captures were taken from the actual implementation and opened for visual review. Additional full-hero tablet (820 × 1262) and mobile (390 × 934) images show the complete diagonal composition below the fold. All three had zero document overflow and zero headline overflow. A 320px-wide check also had no document, heading or button text overflow. Both provider URLs contained the complete unchanged starter prompt. Console errors: none. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier implementation's 200% root-text check is retained separately from this refinement's evidence.
+Fresh desktop 1440 × 1000, tablet 820 × 1180 and mobile 390 × 844 CSS viewport captures were taken from the actual implementation and opened for visual review after the card refinement. Additional full-hero tablet (820 × 1262) and mobile (390 × 934) images show the complete diagonal composition below the fold. All three had zero document overflow and zero headline overflow. A 320px-wide check also had no document, heading or button text overflow. Both provider URLs contained the complete unchanged starter prompt; controls remain 44px tall. Console errors: none. The photo card stays clear of the paid-plan note by about 30px on tablet and 23px on mobile. This is browser emulation, not physical-device or provider-app handoff acceptance. The earlier implementation's 200% root-text check is retained separately from this refinement's evidence.
 
-The two authentic media assets total about 523 KB. The CAD geometry is the original Fusion capture, with its backdrop removed and a modest brightness adjustment. The finished wardrobe uses original photo pixels with a silhouette mask and rotation; its contents were not regenerated.
+The current hero loads about 625 KB of authentic imagery: the original Fusion capture with its backdrop removed and a modest brightness adjustment, plus the existing real-room photo. The photo card's frame, tilt and shadow are CSS; the photograph's contents were not regenerated. The previous transparent wardrobe asset is retained but no longer loaded by the hero.
 
-Validation: the fresh showcase build passed after the spacing refinement. All 89 existing viewer tests and the standard viewer build passed for the initial implementation; this follow-up changes only hero styling and its record. Existing large model-chunk build advisories remain outside this hero change. Temporary enlarged-text review markup was removed. Source files remain individually below 150 lines, and hero-specific styling is isolated from story and shared controls.
+Validation: the fresh showcase build passed after the photo-card refinement. All 89 existing viewer tests and the standard viewer build passed for the initial implementation; this follow-up changes hero styling, its photo reference and this record. Existing large model-chunk build advisories remain outside this hero change. Temporary enlarged-text review markup was removed. Source files remain individually below 150 lines, and hero-specific styling is isolated from story and shared controls.
 
 ## Audit log
 
@@ -62,3 +65,5 @@ Validation: the fresh showcase build passed after the spacing refinement. All 89
 5. 2026-12-01: Completed responsive, prompt-link and enlarged-text checks; reviewed final captures. Tests and both builds passed. The local preview remains running for the user's next adjustment.
 6. 2026-12-01: User found the wardrobe too high and requested equal desktop margins plus a top-left CAD / bottom-right finished result on smaller screens. Replaced the earlier raised-image placement with vertical centring and equal artwork bands around the responsive copy. The desktop photo's translation uses its visible alpha bounds under the approved side crop.
 7. 2026-12-01: Verified visible desktop photo margins match within 0.01px, and responsive copy centres match their hero centres. Reviewed all three final captures and the full-height smaller layouts. The final showcase build passed; the preview remains available.
+8. 2026-12-01: User requested tablet images closer to the centre and proposed a shadowed wardrobe card. Switched the finished result to the existing authentic room photograph, with an 8px white frame, 13px corners, soft layered shadows and the same seven-degree tilt. Tablet CAD moves 55px right and 34px down; the photo moves 55px left and 13px up. The former transparent asset is retained.
+9. 2026-12-01: Reviewed the card on all three screen sizes, confirmed prompt bindings and overflow checks, measured the tighter tablet gaps, and passed the final showcase build. Current capture and measurement receipts are in the Codex `hero-site-2026-12-01/photo-card` artifact directory.
