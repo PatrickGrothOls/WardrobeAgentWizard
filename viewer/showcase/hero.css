@@ -9,7 +9,7 @@
 .hero-art img { height:100%; width:auto; max-width:none; }
 .hero-cad { height:44.86vw; max-height:79.7%; left:calc(-10.8vw - var(--xxl)); top:50%; transform:translateY(-50%); }
 .hero-cad img { filter:drop-shadow(0 .8125rem .8125rem #34271b18); }
-.hero-finished { width:31.8vw; right:var(--md); top:50%; transform:translateY(-50%) rotate(7deg); }
+.hero-finished { width:38.2vw; right:calc(-1 * var(--xxl)); top:50%; transform:translateY(-50%) rotate(7deg); }
 .hero-finished img { width:100%; height:auto; border:var(--xs) solid #fffdfa; border-radius:var(--lg); background:#fffdfa; box-shadow:0 var(--sm) var(--lg) #34271b26,0 var(--xs) var(--sm) #34271b14; }
 .hero-copy { position:relative; width:min(58%,58rem); margin-inline:auto; padding:clamp(12rem,30svh,20rem) 0 var(--xxl); text-align:center; transform:translateX(calc(-1 * var(--xxl))); }
 .hero h1 { font-size:clamp(2.625rem,5.5vw,5.75rem); font-weight:700; line-height:1.12; letter-spacing:-.045em; }
@@ -19,7 +19,7 @@
 .hero .actions { justify-content:center; gap:var(--sm); margin-top:var(--lg); }
 .hero .provider-actions .button { max-width:100%; padding-inline:var(--md); }
 .hero .launch-hint { margin-top:var(--sm); color:var(--muted); }
-/* Keep the complete photo inside its card, retaining the seven-degree tilt. */
+/* Desktop bleeds through the viewport edge; portrait keeps its diagonal framing. */
 @media (max-width:63.999rem) and (orientation:portrait), (max-width:47.999rem) {
   .site-header .topbar { padding-block:var(--md); }
   .hero { --hero-art-height:calc(4 * var(--xxl)); --hero-art-edge:var(--xl); --hero-band-gap:var(--lg); display:grid; grid-template-rows:calc(var(--hero-art-height) + var(--hero-art-edge) + var(--hero-band-gap)) auto calc(var(--hero-art-height) + var(--hero-art-edge) + var(--hero-band-gap)); min-height:0; }
